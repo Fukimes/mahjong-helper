@@ -55,7 +55,10 @@ func TestAnalysisTilesRisk(t *testing.T) {
 	d.players[2].reachTileAtGlobal = 7
 	d.players[2].discardTiles = []int{1, 1, 1, 1, 1}
 	d.players[3].discardTiles = []int{1, 1, 1, 1, 1}
-	d.players[3].melds = make([]*model.Meld, 2)
+	d.players[3].melds = []*model.Meld{
+		{MeldType: model.MeldTypeChi, Tiles: []int{2, 3, 4}},
+		{MeldType: model.MeldTypePon, Tiles: []int{27, 27, 27}},
+	}
 	d.players[3].meldDiscardsAt = []int{2, 3}
 	d.players[3].latestDiscardAtGlobal = 10
 

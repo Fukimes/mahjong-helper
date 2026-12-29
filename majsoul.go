@@ -2,12 +2,12 @@ package main
 
 import (
 	"fmt"
-	"github.com/fatih/color"
+	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq"
 	"github.com/EndlessCheng/mahjong-helper/util"
 	"github.com/EndlessCheng/mahjong-helper/util/model"
+	"github.com/fatih/color"
 	"sort"
 	"time"
-	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq"
 )
 
 type majsoulMessage struct {
@@ -57,13 +57,13 @@ type majsoulMessage struct {
 
 	// ActionNewRound
 	// 新版本：tiles 可能为空，手牌放在 opens 中
-	MD5   string      `json:"md5"`
-	Chang *int        `json:"chang"`
-	Ju    *int        `json:"ju"`
-	Ben   *int        `json:"ben"`
-	Tiles interface{} `json:"tiles"` // 一般情况下为 []interface{}, interface{} 即 string，但是暗杠的情况下，该值为一个 string
-	Dora  string      `json:"dora"`
-
+	SHA256 string      `json:"sha256"`
+	MD5    string      `json:"md5"`
+	Chang  *int        `json:"chang"`
+	Ju     *int        `json:"ju"`
+	Ben    *int        `json:"ben"`
+	Tiles  interface{} `json:"tiles"` // 一般情况下为 []interface{}, interface{} 即 string，但是暗杠的情况下，该值为一个 string
+	Dora   string      `json:"dora"`
 
 	// 新版本 ActionNewRound 新增字段
 	Opens []struct {
@@ -71,7 +71,6 @@ type majsoulMessage struct {
 		Tiles []string `json:"tiles"`
 		Count []int    `json:"count"`
 	} `json:"opens"`
-
 
 	// RecordNewRound
 	Tiles0 []string `json:"tiles0"`
@@ -292,101 +291,170 @@ func (d *majsoulRoundData) HandleLogin() {
 	}
 }
 
-func (d *majsoulRoundData) IsInit() bool {
-	msg := d.msg
-	// ResAuthGame || ActionNewRound RecordNewRound
-	// md5 字段可能为空（新版本 ActionNewRound），此时通过 Chang 字段是否存在来判断
-	return msg.IsGameStart != nil || msg.MD5 != "" || msg.Chang != nil
+func (msg *majsoulMessage) isNewRound() bool {
+	// 为零的场、局、本场可能被 protobuf JSON 省略。不要把只有 chang 的通知当作开局。
+	if msg.SHA256 != "" || msg.MD5 != "" || (msg.Chang != nil && msg.Ju != nil) {
+		return true
+	}
+	if len(msg.Opens) > 0 || len(msg.Tiles0)+len(msg.Tiles1)+len(msg.Tiles2)+len(msg.Tiles3) > 0 {
+		return true
+	}
+	tiles, _ := msg.Tiles.([]interface{})
+	return len(tiles) >= 13 && (msg.Chang != nil || msg.Dora != "" || len(msg.Doras) > 0)
 }
 
-func (d *majsoulRoundData) ParseInit() (roundNumber int, benNumber int, dealer int, doraIndicators []int, handTiles []int, numRedFives []int) {
-	msg := d.msg
+func (d *majsoulRoundData) IsInit() bool {
+	return d.msg.IsGameStart != nil || len(d.msg.SeatList) >= 3 || d.msg.isNewRound()
+}
 
-	hasSeatList := len(msg.SeatList) >= 3
-	if hasSeatList {
-		d.playerNumber = len(msg.SeatList)
-		// 获取自家初始座位：0-第一局的东家 1-第一局的南家 2-第一局的西家 3-第一局的北家
-		for i, accountID := range msg.SeatList {
-			if accountID == gameConf.currentActiveMajsoulAccountID {
-				d.selfSeat = i
+func parseInitialTiles(names []string) ([]int, []int, bool) {
+	if len(names) != 13 && len(names) != 14 {
+		return nil, nil, false
+	}
+	hand, reds := make([]int, 0, len(names)), make([]int, 3)
+	var counts [34]int
+	for _, name := range names {
+		tile, red, err := util.StrToTile34(name)
+		if err != nil || counts[tile] == 4 {
+			return nil, nil, false
+		}
+		counts[tile]++
+		hand = append(hand, tile)
+		if red {
+			reds[tile/9]++
+		}
+	}
+	return hand, reds, true
+}
+
+func (msg *majsoulMessage) initialHand(seat int) ([]int, []int, error) {
+	// 完整牌名能保留赤五。opens 可能只含公开的部分牌，不能覆盖完整手牌。
+	if raw, ok := msg.Tiles.([]interface{}); ok && (len(raw) == 13 || len(raw) == 14) {
+		names := make([]string, len(raw))
+		for i, v := range raw {
+			names[i], _ = v.(string)
+		}
+		if hand, reds, ok := parseInitialTiles(names); ok {
+			return hand, reds, nil
+		}
+	}
+	record := [][]string{msg.Tiles0, msg.Tiles1, msg.Tiles2, msg.Tiles3}
+	if hand, reds, ok := parseInitialTiles(record[seat]); ok {
+		return hand, reds, nil
+	}
+	for _, op := range msg.Opens {
+		if op.Seat != seat {
+			continue
+		}
+		if hand, reds, ok := parseInitialTiles(op.Tiles); ok {
+			return hand, reds, nil
+		}
+	}
+	// 只有 34 种牌的数量时无法区分赤五。先检查长度和范围，避免非法下标和超量分配。
+	for _, op := range msg.Opens {
+		if op.Seat != seat || len(op.Count) != 34 {
+			continue
+		}
+		hand := make([]int, 0, 14)
+		for tile, n := range op.Count {
+			if n < 0 || n > 4 || len(hand)+n > 14 {
+				hand = nil
+				break
+			}
+			for i := 0; i < n; i++ {
+				hand = append(hand, tile)
+			}
+		}
+		if len(hand) == 13 || len(hand) == 14 {
+			return hand, make([]int, 3), nil
+		}
+	}
+	return nil, nil, fmt.Errorf("雀魂开局缺少有效的初始手牌（座位 %d）", seat)
+}
+
+// 实战和牌谱缓存使用相同的场局编号，缺省的零值无需解引用。
+func (msg *majsoulMessage) roundNumbers() (roundNumber, benNumber int, err error) {
+	chang, ju := 0, 0
+	if msg.Chang != nil {
+		chang = *msg.Chang
+	}
+	if msg.Ju != nil {
+		ju = *msg.Ju
+	}
+	if msg.Ben != nil {
+		benNumber = *msg.Ben
+	}
+	if chang < 0 || chang > 3 || ju < 0 || ju > 3 || benNumber < 0 || benNumber >= maxBenCount {
+		err = fmt.Errorf("雀魂场局异常：%d/%d/%d", chang, ju, benNumber)
+		return
+	}
+	roundNumber = 4*chang + ju
+	return
+}
+
+func (d *majsoulRoundData) ParseInit() (roundNumber int, benNumber int, dealer int, doraIndicators []int, handTiles []int, numRedFives []int, err error) {
+	msg := d.msg
+	seat, players := d.selfSeat, d.playerNumber
+	if len(msg.SeatList) >= 3 {
+		players = len(msg.SeatList)
+		for i, id := range msg.SeatList {
+			if id == gameConf.currentActiveMajsoulAccountID {
+				seat = i
 				break
 			}
 		}
-		if msg.Chang == nil {
-			// 旧版本协议：仅座位分配消息（无 Chang 字段），提前返回
-			dealer = (4 - d.selfSeat) % 4
+	} else if len(msg.Tiles2) > 0 {
+		players = 3
+		if len(msg.Tiles3) > 0 {
+			players = 4
+		}
+	}
+	if seat < 0 || seat >= 4 || players > 4 || (players == 3 && seat == 3) {
+		err = fmt.Errorf("雀魂座位异常：座位 %d，人数 %d", seat, players)
+		return
+	}
+	if !msg.isNewRound() {
+		if len(msg.SeatList) < 3 {
+			err = fmt.Errorf("雀魂缺少座位信息")
 			return
 		}
-		// 新版本协议：seatList 和 ActionNewRound 数据在同一消息中
-		// 设置 dealer=-1 告知 core.go 走完整初始化流程
-		dealer = -1
-	} else if len(msg.Tiles2) > 0 {
-		if len(msg.Tiles3) > 0 {
-			d.playerNumber = 4
-		} else {
-			d.playerNumber = 3
-		}
+		d.selfSeat, d.playerNumber = seat, players
+		dealer = (4 - seat) % 4
+		return
 	}
 	dealer = -1
-
-	roundNumber = 4*(*msg.Chang) + *msg.Ju
-	benNumber = *msg.Ben
+	roundNumber, benNumber, err = msg.roundNumbers()
+	if err != nil {
+		return
+	}
+	if players == 3 && roundNumber%4 == 3 {
+		err = fmt.Errorf("三麻局数异常：%d", roundNumber)
+		return
+	}
+	handTiles, numRedFives, err = msg.initialHand(seat)
+	if err != nil {
+		return
+	}
+	doras := msg.Doras
 	if msg.Dora != "" {
-		doraIndicator, _ := d.mustParseMajsoulTile(msg.Dora)
-		doraIndicators = append(doraIndicators, doraIndicator)
-	} else {
-		for _, dora := range msg.Doras {
-			doraIndicator, _ := d.mustParseMajsoulTile(dora)
-			doraIndicators = append(doraIndicators, doraIndicator)
-		}
+		doras = []string{msg.Dora}
 	}
-	numRedFives = make([]int, 3)
-
-	var majsoulTiles []string
-	// 优先从 opens 中获取自家手牌（新版本 ActionNewRound）
-	if len(msg.Opens) > 0 {
-		for _, op := range msg.Opens {
-			if op.Seat == d.selfSeat {
-				if len(op.Count) > 0 {
-					// 新版本使用 count 数组（34个元素的计数数组）
-					for tile, count := range op.Count {
-						for i := 0; i < count; i++ {
-							handTiles = append(handTiles, tile)
-						}
-					}
-					return
-				}
-				majsoulTiles = op.Tiles
-				break
-			}
+	for _, name := range doras {
+		tile, _, parseErr := util.StrToTile34(name)
+		if parseErr != nil {
+			err = parseErr
+			return
 		}
+		doraIndicators = append(doraIndicators, tile)
 	}
-	if len(majsoulTiles) == 0 {
-		if msg.Tiles != nil { // 实战
-			majsoulTiles = d.normalTiles(msg.Tiles)
-		} else { // 牌谱、观战
-			majsoulTiles = [][]string{msg.Tiles0, msg.Tiles1, msg.Tiles2, msg.Tiles3}[d.selfSeat]
-		}
-	}
-	for _, majsoulTile := range majsoulTiles {
-		tile, isRedFive := d.mustParseMajsoulTile(majsoulTile)
-		handTiles = append(handTiles, tile)
-		if isRedFive {
-			numRedFives[tile/9]++
-		}
-	}
-
+	// 验证完成后再更新座位，解析失败时保留上一局状态。
+	d.selfSeat, d.playerNumber = seat, players
 	return
 }
 
 func (d *majsoulRoundData) IsSelfDraw() bool {
 	msg := d.msg
-	// ActionDealTile RecordDealTile
-	// 旧格式：seat, tile 非空, moqie 不存在
-	if msg.Seat != nil && msg.Tile != "" && msg.Moqie == nil && d.parseWho(*msg.Seat) == 0 {
-		return true
-	}
-	return false
+	return msg.Seat != nil && msg.Tile != "" && msg.Moqie == nil && msg.IsLiqi == nil && d.parseWho(*msg.Seat) == 0
 }
 
 func (d *majsoulRoundData) ParseSelfDraw() (tile int, isRedFive bool, kanDoraIndicator int) {
@@ -402,15 +470,15 @@ func (d *majsoulRoundData) ParseSelfDraw() (tile int, isRedFive bool, kanDoraInd
 func (d *majsoulRoundData) IsDiscard() bool {
 	msg := d.msg
 	// ActionDiscardTile RecordDiscardTile
-	return msg.IsLiqi != nil
+	return msg.Seat != nil && msg.Tile != "" && (msg.IsLiqi != nil || msg.Moqie != nil)
 }
 
 func (d *majsoulRoundData) ParseDiscard() (who int, discardTile int, isRedFive bool, isTsumogiri bool, isReach bool, canBeMeld bool, kanDoraIndicator int) {
 	msg := d.msg
 	who = d.parseWho(*msg.Seat)
 	discardTile, isRedFive = d.mustParseMajsoulTile(msg.Tile)
-	isTsumogiri = *msg.Moqie
-	isReach = *msg.IsLiqi
+	isTsumogiri = msg.Moqie != nil && *msg.Moqie
+	isReach = msg.IsLiqi != nil && *msg.IsLiqi
 	if msg.IsWliqi != nil && !isReach { // 兼容雀魂早期牌谱（无 IsWliqi 字段）
 		isReach = *msg.IsWliqi
 	}
@@ -425,7 +493,11 @@ func (d *majsoulRoundData) ParseDiscard() (who int, discardTile int, isRedFive b
 func (d *majsoulRoundData) IsOpen() bool {
 	msg := d.msg
 	// ActionChiPengGang RecordChiPengGang || ActionAnGangAddGang RecordAnGangAddGang
-	return msg.Tiles != nil && len(d.normalTiles(msg.Tiles)) <= 4
+	if msg.Seat == nil || msg.Tiles == nil {
+		return false
+	}
+	n := len(d.normalTiles(msg.Tiles))
+	return n == 1 || n == 3 || n == 4
 }
 
 func (d *majsoulRoundData) ParseOpen() (who int, meld *model.Meld, kanDoraIndicator int) {
@@ -561,15 +633,9 @@ func (d *majsoulRoundData) ParseRyuukyoku() (type_ int, whos []int, points []int
 func (d *majsoulRoundData) IsNukiDora() bool {
 	msg := d.msg
 	// ActionBaBei RecordBaBei
-	// 旧协议：moqie=true, tile 为空；新协议：moqie=false, tile 为空, 有 tile_state
-	// 关键特征：Seat 对应自家（parseWho==0），tile 为空，is_liqi 为空（非切牌）
-	if msg.Seat == nil || msg.Tile != "" || msg.IsLiqi != nil {
-		return false
-	}
-	if msg.Moqie == nil {
-		return false
-	}
-	return d.parseWho(*msg.Seat) == 0
+	// 拔北与空摸牌都可能没有 tile。拔北有 moqie（可为 false），没有剩余牌数。
+	return d.playerNumber == 3 && msg.Seat != nil && *msg.Seat >= 0 && *msg.Seat < 3 &&
+		msg.Tile == "" && msg.Moqie != nil && msg.IsLiqi == nil && msg.LeftTileCount == nil
 }
 
 func (d *majsoulRoundData) ParseNukiDora() (who int, isTsumogiri bool) {

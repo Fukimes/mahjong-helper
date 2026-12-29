@@ -10,8 +10,8 @@ type analysisOpType int
 
 const (
 	analysisOpTypeTsumo     analysisOpType = iota
-	analysisOpTypeChiPonKan  // 吃 碰 明杠
-	analysisOpTypeKan        // 加杠 暗杠
+	analysisOpTypeChiPonKan                // 吃 碰 明杠
+	analysisOpTypeKan                      // 加杠 暗杠
 )
 
 // TODO: 提醒「此处应该副露，不应跳过」
@@ -123,6 +123,10 @@ func (rc *roundAnalysisCache) print() {
 
 // （摸牌后、鸣牌后的）实际舍牌
 func (rc *roundAnalysisCache) addSelfDiscardTile(tile int, risk float64, isRiichiWhenDiscard bool) {
+	// 摸牌消息没有牌名时，本巡没有推荐，不能覆盖上一巡的舍牌。
+	if len(rc.cache) == 0 || rc.cache[len(rc.cache)-1].selfDiscardTile != -1 {
+		rc.addAIDiscardTileWhenDrawTile(-1, -1, 0, 0)
+	}
 	latestCache := rc.cache[len(rc.cache)-1]
 	latestCache.selfDiscardTile = tile
 	latestCache.selfDiscardTileRisk = risk
@@ -203,10 +207,12 @@ type gameAnalysisCache struct {
 	selfSeat int
 }
 
+const maxBenCount = 100
+
 func newGameAnalysisCache(majsoulRecordUUID string, selfSeat int) *gameAnalysisCache {
-	cache := make([][]*roundAnalysisCache, 3*4) // 最多到西四
+	cache := make([][]*roundAnalysisCache, 4*4) // 东南西北，每场四局
 	for i := range cache {
-		cache[i] = make([]*roundAnalysisCache, 100) // 最多连庄
+		cache[i] = make([]*roundAnalysisCache, maxBenCount) // 最多连庄
 	}
 	return &gameAnalysisCache{
 		wholeGameCache:    cache,
@@ -233,7 +239,7 @@ func setAnalysisCache(analysisCache *gameAnalysisCache) {
 }
 
 func getAnalysisCache(seat int) *gameAnalysisCache {
-	if seat == -1 {
+	if seat < 0 || seat >= len(_analysisCacheList) {
 		return nil
 	}
 	return _analysisCacheList[seat]
@@ -249,10 +255,13 @@ func (c *gameAnalysisCache) runMajsoulRecordAnalysisTask(actions majsoulRoundAct
 		return fmt.Errorf("数据异常：此局数据为空")
 	}
 
-	newRoundAction := actions[0]
-	data := newRoundAction.Action
-	roundNumber := 4*(*data.Chang) + *data.Ju
-	ben := *data.Ben
+	if actions[0] == nil || actions[0].Action == nil || !actions[0].Action.isNewRound() {
+		return fmt.Errorf("牌谱缺少开局数据")
+	}
+	roundNumber, ben, err := actions[0].Action.roundNumbers()
+	if err != nil {
+		return err
+	}
 	roundCache := c.wholeGameCache[roundNumber][ben] // TODO: 建议用原子操作
 	if roundCache == nil {
 		roundCache = &roundAnalysisCache{isStart: true}
@@ -266,6 +275,12 @@ func (c *gameAnalysisCache) runMajsoulRecordAnalysisTask(actions majsoulRoundAct
 		}
 		return nil
 	}
+
+	defer func() {
+		if !roundCache.isEnd {
+			c.wholeGameCache[roundNumber][ben] = nil
+		}
+	}()
 
 	// 遍历自家舍牌，找到舍牌前的操作
 	// 若为摸牌操作，计算出此时的 AI 进攻舍牌和防守舍牌
@@ -286,8 +301,13 @@ func (c *gameAnalysisCache) runMajsoulRecordAnalysisTask(actions majsoulRoundAct
 		if debugMode {
 			fmt.Println("助手正在计算推荐舍牌…… action", i)
 		}
+		if action == nil || action.Action == nil {
+			return fmt.Errorf("牌谱第 %d 条操作为空", i)
+		}
 		majsoulRoundData.msg = action.Action
-		majsoulRoundData.analysis()
+		if err := majsoulRoundData.analysis(); err != nil {
+			return fmt.Errorf("牌谱第 %d 条操作：%w", i, err)
+		}
 	}
 	roundCache.isEnd = true
 

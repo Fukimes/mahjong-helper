@@ -1,11 +1,12 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"github.com/EndlessCheng/mahjong-helper/util"
+	"sort"
 	"strconv"
 	"time"
-	"sort"
 )
 
 type _majsoulRecordAccount struct {
@@ -70,6 +71,33 @@ func (i *majsoulRecordBaseInfo) getSelfSeat(accountID int) (int, error) {
 type majsoulRecordAction struct {
 	Name   string          `json:"name"`
 	Action *majsoulMessage `json:"data"`
+}
+
+// 牌谱中有明确的操作名，可以补回 protobuf JSON 省略的零值。
+// 无操作名的实战消息依靠字段是否存在区分摸、切、拔北，不能全局补值。
+func (a *majsoulRecordAction) UnmarshalJSON(data []byte) error {
+	type recordAction majsoulRecordAction
+	var raw recordAction
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*a = majsoulRecordAction(raw)
+	msg := a.Action
+	if msg == nil {
+		return nil
+	}
+	switch a.Name {
+	case "RecordDiscardTile", "ActionDiscardTile", "RecordBaBei", "ActionBaBei":
+		if msg.Moqie == nil {
+			msg.Moqie = new(bool)
+		}
+		fallthrough
+	case "RecordDealTile", "ActionDealTile":
+		if msg.Seat == nil {
+			msg.Seat = new(int)
+		}
+	}
+	return nil
 }
 
 type majsoulRoundActions []*majsoulRecordAction

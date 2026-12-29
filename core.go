@@ -33,7 +33,7 @@ type DataParser interface {
 	// handTiles: 手牌
 	// numRedFives: 按照 mps 的顺序，赤5个数
 	IsInit() bool
-	ParseInit() (roundNumber int, benNumber int, dealer int, doraIndicators []int, handTiles []int, numRedFives []int)
+	ParseInit() (roundNumber int, benNumber int, dealer int, doraIndicators []int, handTiles []int, numRedFives []int, err error)
 
 	// 自家摸牌
 	// tile: 0-33
@@ -469,6 +469,29 @@ func (d *roundData) newModelPlayerInfo() *model.PlayerInfo {
 	}
 }
 
+// 雀魂有时只在摸切时给出牌名。用总张数判断是否漏记摸牌，手中已有同种牌也适用。
+// 杠与其他副露都占三张。漏记的摸切只减少未知牌，不影响原手牌及赤五。
+func (d *roundData) removeSelfTile(tile int, red, tsumogiri bool) error {
+	if d.parser.GetDataSourceType() == dataSourceTypeMajsoul {
+		size := util.CountOfTiles34(d.counts) + 3*len(d.players[0].melds)
+		if size == 13 && tsumogiri {
+			if d.leftCounts[tile] <= 0 {
+				return fmt.Errorf("摸切异常：%s 已无剩余", util.MahjongZH[tile])
+			}
+			d.descLeftCounts(tile)
+			return nil
+		}
+		if size != 14 || d.counts[tile] == 0 {
+			return fmt.Errorf("无法从手牌移除 %s，折算副露后共 %d 张", util.MahjongZH[tile], size)
+		}
+	}
+	d.counts[tile]--
+	if red && d.numRedFives[tile/9] > 0 {
+		d.numRedFives[tile/9]--
+	}
+	return nil
+}
+
 func (d *roundData) analysis() error {
 	if !debugMode {
 		defer func() {
@@ -519,7 +542,10 @@ func (d *roundData) analysis() error {
 			clearConsole()
 		}
 
-		roundNumber, benNumber, dealer, doraIndicators, hands, numRedFives := d.parser.ParseInit()
+		roundNumber, benNumber, dealer, doraIndicators, hands, numRedFives, err := d.parser.ParseInit()
+		if err != nil {
+			return err
+		}
 		switch d.parser.GetDataSourceType() {
 		case dataSourceTypeTenhou:
 			d.reset(roundNumber, benNumber, dealer)
@@ -777,36 +803,24 @@ func (d *roundData) analysis() error {
 		}
 
 		player := d.players[who]
+		if who == 0 {
+			if err := d.removeSelfTile(discardTile, isRedFive, isTsumogiri); err != nil {
+				return err
+			}
+		}
 		if isReach {
 			player.isReached = true
 			player.canIppatsu = true
 		}
 
 		if who == 0 {
-			// 特殊处理自家舍牌的情况
+			// 自家舍牌
 			riskTables := d.analysisTilesRisk()
 			mixedRiskTable := riskTables.mixedRiskTable()
-
-			// 新版本协议：摸切时牌可能尚未通过 IsSelfDraw 加入手牌（摸牌通知 tile 为空）
-			// 此时需要先模拟摸牌：从牌山减量，加入手牌
-			if isTsumogiri && d.counts[discardTile] == 0 {
-				d.descLeftCounts(discardTile)
-				d.counts[discardTile]++
-				if isRedFive {
-					d.numRedFives[discardTile/9]++
-				}
-			}
-
-			// 自家（从手牌 d.counts）舍牌（至牌河 d.globalDiscardTiles）
-			d.counts[discardTile]--
 
 			d.globalDiscardTiles = append(d.globalDiscardTiles, discardTile)
 			player.discardTiles = append(player.discardTiles, discardTile)
 			player.latestDiscardAtGlobal = len(d.globalDiscardTiles) - 1
-
-			if isRedFive {
-				d.numRedFives[discardTile/9]--
-			}
 
 			// 牌谱分析模式下，记录自家舍牌
 			if d.gameMode == gameModeRecordCache {
@@ -938,17 +952,18 @@ func (d *roundData) analysis() error {
 		d.parser.ParseRyuukyoku()
 	case d.parser.IsNukiDora():
 		who, isTsumogiri := d.parser.ParseNukiDora()
-		player := d.players[who]
-		player.nukiDoraNum++
-		if who != 0 {
-			// 减少北的数量
-			d.descLeftCounts(30)
-			// TODO
-			_ = isTsumogiri
+		const north = 30
+		if who == 0 {
+			if err := d.removeSelfTile(north, false, isTsumogiri); err != nil {
+				return err
+			}
 		} else {
-			// 减少自己手牌中北的数量
-			d.counts[30]--
+			if d.leftCounts[north] <= 0 {
+				return fmt.Errorf("拔北异常：北已无剩余")
+			}
+			d.descLeftCounts(north)
 		}
+		d.players[who].nukiDoraNum++
 		// 消除一发
 		for _, player := range d.players {
 			player.canIppatsu = false
