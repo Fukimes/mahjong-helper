@@ -18,9 +18,7 @@ const (
 
 	ApiGetVersionZH = majsoulJSURLPrefixZH + "version.json"
 
-	apiGetResVersionFormatZH = majsoulJSURLPrefixZH + "resversion%s.json"
-	apiGetConfigFormatZH     = majsoulJSURLPrefixZH + "v%s/config.json"
-	apiGetLiqiJsonFormatZH   = majsoulJSURLPrefixZH + "%s/res/proto/liqi.json"
+	apiGetConfigFormatZH = majsoulJSURLPrefixZH + "v%s/config.json"
 )
 
 func appendRandv(apiGetVersionURL string) string {

@@ -10,31 +10,6 @@ import (
 	"reflect"
 )
 
-func fetchLatestLiqiJson() (jsonContent []byte, err error) {
-	apiGetVersionURL := appendRandv(ApiGetVersionZH)
-	version, err := GetMajsoulVersion(apiGetVersionURL)
-	if err != nil {
-		return
-	}
-
-	apiGetResJsonURL := fmt.Sprintf(apiGetResVersionFormatZH, version.ResVersion)
-	resource, err := getResource(apiGetResJsonURL)
-	if err != nil {
-		return
-	}
-
-	apiGetLiqiJsonURL := fmt.Sprintf(apiGetLiqiJsonFormatZH, resource.Res.LiqiJson.Prefix)
-	return Fetch(apiGetLiqiJsonURL)
-}
-
-func FetchLatestLiqiJson(filePath string) (err error) {
-	jsonContent, err := fetchLatestLiqiJson()
-	if err != nil {
-		return
-	}
-	return ioutil.WriteFile(filePath, jsonContent, 0644)
-}
-
 //                "fields"   "game_url" "type"        string/int
 //                "methods"  "login"    "requestType" string
 //                "values"   "NULL"     int

@@ -7,6 +7,7 @@ import (
 	"github.com/EndlessCheng/mahjong-helper/util/model"
 	"github.com/fatih/color"
 	"math/rand"
+	"os"
 	"strings"
 	"time"
 )
@@ -123,6 +124,9 @@ func welcome() int {
 
 func main() {
 	flag.Parse()
+	if *checkLiqiOnly {
+		os.Exit(reportLiqi())
+	}
 
 	color.HiGreen("日本麻将助手 %s (by EndlessCheng)", version)
 	if version != versionDev {
@@ -140,6 +144,7 @@ func main() {
 	var err error
 	switch {
 	case isMajsoul:
+		startLiqiCheck()
 		err = runServer(true, port)
 	case isTenhou || isAnalysis:
 		err = runServer(true, port)
@@ -150,6 +155,9 @@ func main() {
 	default: // 服务器模式
 		choose := welcome()
 		isHTTPS := choose == platformMajsoul
+		if isHTTPS {
+			startLiqiCheck()
+		}
 		err = runServer(isHTTPS, port)
 	}
 	if err != nil {
