@@ -30,7 +30,7 @@ func _genReqLogin(t *testing.T) *lq.ReqLogin {
 	// randomKey 最好是个固定值
 	randomKey, ok := os.LookupEnv("RANDOM_KEY")
 	if !ok {
-		rawRandomKey, _ := uuid.NewV4()
+		rawRandomKey := uuid.NewV4()
 		randomKey = rawRandomKey.String()
 	}
 
@@ -43,13 +43,12 @@ func _genReqLogin(t *testing.T) *lq.ReqLogin {
 		Password:  password,
 		Reconnect: false,
 		Device: &lq.ClientDeviceInfo{
-			DeviceType: "pc",
-			Os:         "",
-			OsVersion:  "",
-			Browser:    "safari",
+			Platform:  "pc",
+			IsBrowser: true,
+			Software:  "safari",
 		},
-		RandomKey:         randomKey,          // 例如 aa566cfc-547e-4cc0-a36f-2ebe6269109b
-		ClientVersion:     version.ResVersion, // 0.5.162.w
+		RandomKey:         randomKey,                                           // 例如 aa566cfc-547e-4cc0-a36f-2ebe6269109b
+		ClientVersion:     &lq.ClientVersionInfo{Resource: version.ResVersion}, // 0.5.162.w
 		GenAccessToken:    true,
 		CurrencyPlatforms: []uint32{2}, // 1-inGooglePlay, 2-inChina
 	}
@@ -58,7 +57,7 @@ func _genReqLogin(t *testing.T) *lq.ReqLogin {
 func _genReqOauth2Login(t *testing.T, accessToken string) *lq.ReqOauth2Login {
 	randomKey, ok := os.LookupEnv("RANDOM_KEY")
 	if !ok {
-		rawRandomKey, _ := uuid.NewV4()
+		rawRandomKey := uuid.NewV4()
 		randomKey = rawRandomKey.String()
 	}
 
@@ -71,13 +70,12 @@ func _genReqOauth2Login(t *testing.T, accessToken string) *lq.ReqOauth2Login {
 		AccessToken: accessToken,
 		Reconnect:   false,
 		Device: &lq.ClientDeviceInfo{
-			DeviceType: "pc",
-			Os:         "",
-			OsVersion:  "",
-			Browser:    "safari",
+			Platform:  "pc",
+			IsBrowser: true,
+			Software:  "safari",
 		},
 		RandomKey:         randomKey,
-		ClientVersion:     version.ResVersion,
+		ClientVersion:     &lq.ClientVersionInfo{Resource: version.ResVersion},
 		CurrencyPlatforms: []uint32{2}, // 1-inGooglePlay, 2-inChina
 	}
 }

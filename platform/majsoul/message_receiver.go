@@ -1,14 +1,14 @@
 package majsoul
 
 import (
-	"github.com/golang/protobuf/proto"
-	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/api"
+	"encoding/binary"
 	"fmt"
+	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/api"
+	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq"
+	"github.com/golang/protobuf/proto"
 	"os"
 	"reflect"
-	"encoding/binary"
 	"strings"
-	"github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq"
 )
 
 // 若 NotifyMessage 不为空，这该消息为通知，RequestMessage 和 ResponseMessage 字段为空
@@ -73,12 +73,18 @@ func (mr *MessageReceiver) run() {
 				fmt.Fprintln(os.Stderr, "MessageReceiver.run.api.UnwrapData.REQUEST", err)
 				continue
 			}
-			rawMethodName = rawMethodName[1:] // 移除开头的 .
+			rawMethodName = strings.TrimPrefix(rawMethodName, ".") // 移除开头的 .
 
 			// 通过 rawMethodName 找到请求类型和请求响应类型
 			splits := strings.Split(rawMethodName, ".")
+			if len(splits) != 3 || splits[0] != "lq" {
+				continue
+			}
 			clientName, methodName := splits[1], splits[2]
 			methodType := lq.FindMethod(clientName, methodName)
+			if methodType == nil {
+				continue
+			}
 			reqType := methodType.In(1)
 			respType := methodType.Out(0)
 

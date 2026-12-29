@@ -209,7 +209,7 @@ func (c *converter) parseFieldsProtoItem(name string, item protoItem) (err error
 }
 
 func (c *converter) LiqiJsonToProto3(liqiJsonContent []byte) (protoContent []byte, err error) {
-	c.addLine("syntax = \"proto3\";\n\npackage lq;")
+	c.addLine("syntax = \"proto3\";\n\npackage lq;\n\noption go_package = \"github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq\";")
 	lq := liqi{}
 	if err = json.Unmarshal(liqiJsonContent, &lq); err != nil {
 		return

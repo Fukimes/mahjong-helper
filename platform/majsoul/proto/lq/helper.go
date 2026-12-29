@@ -2,38 +2,25 @@ package lq
 
 import (
 	"fmt"
-	"time"
+	"github.com/golang/protobuf/proto"
 	"reflect"
 	"strings"
-	"github.com/golang/protobuf/proto"
+	"time"
 )
 
-var (
-	lobbyClientMethodMap    = map[string]reflect.Type{}
-	fastTestClientMethodMap = map[string]reflect.Type{}
-)
-
-func init() {
-	t := reflect.TypeOf((*LobbyClient)(nil)).Elem()
-	for i := 0; i < t.NumMethod(); i++ {
-		method := t.Method(i)
-		lobbyClientMethodMap[method.Name] = method.Type
-	}
-
-	t = reflect.TypeOf((*FastTestClient)(nil)).Elem()
-	for i := 0; i < t.NumMethod(); i++ {
-		method := t.Method(i)
-		fastTestClientMethodMap[method.Name] = method.Type
-	}
+var clients = map[string]reflect.Type{
+	"Lobby":    reflect.TypeOf((*LobbyClient)(nil)).Elem(),
+	"FastTest": reflect.TypeOf((*FastTestClient)(nil)).Elem(),
+	"Route":    reflect.TypeOf((*RouteClient)(nil)).Elem(),
 }
 
 func FindMethod(clientName string, methodName string) reflect.Type {
-	methodName = strings.Title(methodName)
-	if clientName == "Lobby" {
-		return lobbyClientMethodMap[methodName]
-	} else { // clientName == "FastTest"
-		return fastTestClientMethodMap[methodName]
+	if client := clients[clientName]; client != nil {
+		if method, ok := client.MethodByName(strings.Title(methodName)); ok {
+			return method.Type
+		}
 	}
+	return nil
 }
 
 // 下面补充一些功能

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package lq;
 
-option go_package = ".;majprotocol";
+option go_package = "github.com/EndlessCheng/mahjong-helper/platform/majsoul/proto/lq";
 
 message NotifyRoomGameStart {
 

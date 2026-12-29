@@ -1,21 +1,28 @@
 package tool
 
 import (
-	"testing"
 	"bytes"
 	"fmt"
-	"strings"
 	"io/ioutil"
+	"os"
+	"strings"
+	"testing"
 )
 
 func TestFetchLatestLiqiJson(t *testing.T) {
+	if os.Getenv("MAJSOUL_GENERATE") != "1" {
+		t.Skip("设置 MAJSOUL_GENERATE=1 才会覆盖协议文件")
+	}
 	if err := FetchLatestLiqiJson("../proto/lq/liqi.json"); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestLiqiJsonToProto3(t *testing.T) {
-	content, err := fetchLatestLiqiJson()
+	if os.Getenv("MAJSOUL_GENERATE") != "1" {
+		t.Skip("设置 MAJSOUL_GENERATE=1 才会覆盖协议文件")
+	}
+	content, err := ioutil.ReadFile("../proto/lq/liqi.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,7 +32,10 @@ func TestLiqiJsonToProto3(t *testing.T) {
 }
 
 func TestGenLiqiAPI(t *testing.T) {
-	content, err := fetchLatestLiqiJson()
+	if os.Getenv("MAJSOUL_GENERATE") != "1" {
+		t.Skip("设置 MAJSOUL_GENERATE=1 才会覆盖协议文件")
+	}
+	content, err := ioutil.ReadFile("../proto/lq/liqi.json")
 	if err != nil {
 		t.Fatal(err)
 	}

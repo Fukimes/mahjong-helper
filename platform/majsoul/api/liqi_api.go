@@ -21,6 +21,21 @@ func (c *WebSocketClient) AuthGame(req *lq.ReqAuthGame) (resp *lq.ResAuthGame, e
 	return
 }
 
+func (c *WebSocketClient) AuthObserve(req *lq.ReqAuthObserve) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.FastTest.authObserve", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) BroadcastInGame(req *lq.ReqBroadcastInGame) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.FastTest.broadcastInGame", req, respChan); err != nil {
@@ -39,6 +54,21 @@ func (c *WebSocketClient) BroadcastInGame(req *lq.ReqBroadcastInGame) (resp *lq.
 func (c *WebSocketClient) CheckNetworkDelay(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.FastTest.checkNetworkDelay", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ClearLeaving(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.FastTest.clearLeaving", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -156,6 +186,33 @@ func (c *WebSocketClient) InputOperation(req *lq.ReqSelfOperation) (resp *lq.Res
 	return
 }
 
+func (c *WebSocketClient) StartObserve(req *lq.ReqCommon) (resp *lq.ResStartObserve, err error) {
+	respChan := make(chan *lq.ResStartObserve)
+	if err = c.send(".lq.FastTest.startObserve", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	return
+}
+
+func (c *WebSocketClient) StopObserve(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.FastTest.stopObserve", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) SyncGame(req *lq.ReqSyncGame) (resp *lq.ResSyncGame, err error) {
 	respChan := make(chan *lq.ResSyncGame)
 	if err = c.send(".lq.FastTest.syncGame", req, respChan); err != nil {
@@ -186,9 +243,309 @@ func (c *WebSocketClient) TerminateGame(req *lq.ReqCommon) (resp *lq.ResCommon, 
 	return
 }
 
+func (c *WebSocketClient) VoteGameEnd(req *lq.ReqVoteGameEnd) (resp *lq.ResGameEndVote, err error) {
+	respChan := make(chan *lq.ResGameEndVote)
+	if err = c.send(".lq.FastTest.voteGameEnd", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) AddCollectedGameRecord(req *lq.ReqAddCollectedGameRecord) (resp *lq.ResAddCollectedGameRecord, err error) {
 	respChan := make(chan *lq.ResAddCollectedGameRecord)
 	if err = c.send(".lq.Lobby.addCollectedGameRecord", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AddFinishedEnding(req *lq.ReqFinishedEnding) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.addFinishedEnding", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AddRoomRobot(req *lq.ReqAddRoomRobot) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.addRoomRobot", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityBuy(req *lq.ReqAmuletActivityBuy) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityBuy", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityEffectSort(req *lq.ReqAmuletActivityEffectSort) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityEffectSort", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityEndShopping(req *lq.ReqAmuletActivityEndShopping) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityEndShopping", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityFetchBrief(req *lq.ReqAmuletActivityFetchBrief) (resp *lq.ResAmuletActivityFetchBrief, err error) {
+	respChan := make(chan *lq.ResAmuletActivityFetchBrief)
+	if err = c.send(".lq.Lobby.amuletActivityFetchBrief", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityGiveup(req *lq.ReqAmuletActivityGiveup) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.amuletActivityGiveup", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityMaintainInfo(req *lq.ReqCommon) (resp *lq.ResAmuletActivityMaintainInfo, err error) {
+	respChan := make(chan *lq.ResAmuletActivityMaintainInfo)
+	if err = c.send(".lq.Lobby.amuletActivityMaintainInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityOperate(req *lq.ReqAmuletActivityOperate) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityOperate", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityRefreshShop(req *lq.ReqAmuletActivityRefreshShop) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityRefreshShop", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySelectBookEffect(req *lq.ReqAmuletActivitySelectBookEffect) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.amuletActivitySelectBookEffect", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySelectFreeEffect(req *lq.ReqAmuletActivitySelectFreeEffect) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivitySelectFreeEffect", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySelectPack(req *lq.ReqAmuletActivitySelectPack) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivitySelectPack", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySelectRewardPack(req *lq.ReqAmuletActivitySelectRewardPack) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivitySelectRewardPack", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySellEffect(req *lq.ReqAmuletActivitySellEffect) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivitySellEffect", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivitySetSkillLevel(req *lq.ReqAmuletActivitySetSkillLevel) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.amuletActivitySetSkillLevel", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityStartGame(req *lq.ReqAmuletActivityStartGame) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityStartGame", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityUpgrade(req *lq.ReqAmuletActivityUpgrade) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityUpgrade", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) AmuletActivityUpgradeShopBuff(req *lq.ReqAmuletActivityUpgradeShopBuff) (resp *lq.ResAmuletEventResponse, err error) {
+	respChan := make(chan *lq.ResAmuletEventResponse)
+	if err = c.send(".lq.Lobby.amuletActivityUpgradeShopBuff", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -246,9 +603,69 @@ func (c *WebSocketClient) BindEmail(req *lq.ReqBindEmail) (resp *lq.ResCommon, e
 	return
 }
 
+func (c *WebSocketClient) BindOauth2(req *lq.ReqBindOauth2) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.bindOauth2", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) BindPhoneNumber(req *lq.ReqBindPhoneNumber) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.bindPhoneNumber", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) BingoActivityReceiveReward(req *lq.ReqBingoActivityReceiveReward) (resp *lq.ResBingoActivityReceiveReward, err error) {
+	respChan := make(chan *lq.ResBingoActivityReceiveReward)
+	if err = c.send(".lq.Lobby.bingoActivityReceiveReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) BuyArenaTicket(req *lq.ReqBuyArenaTicket) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.buyArenaTicket", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) BuyFestivalProposal(req *lq.ReqBuyFestivalProposal) (resp *lq.ResBuyFestivalProposal, err error) {
+	respChan := make(chan *lq.ResBuyFestivalProposal)
+	if err = c.send(".lq.Lobby.buyFestivalProposal", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -306,9 +723,39 @@ func (c *WebSocketClient) BuyFromZHP(req *lq.ReqBuyFromZHP) (resp *lq.ResCommon,
 	return
 }
 
+func (c *WebSocketClient) BuyInABMatch(req *lq.ReqBuyInABMatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.buyInABMatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) BuyShiLian(req *lq.ReqBuyShiLian) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.buyShiLian", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CancelDeleteAccount(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.cancelDeleteAccount", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -339,6 +786,36 @@ func (c *WebSocketClient) CancelGooglePlayOrder(req *lq.ReqCancelGooglePlayOrder
 func (c *WebSocketClient) CancelMatch(req *lq.ReqCancelMatchQueue) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.cancelMatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CancelQueue(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.cancelQueue", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CancelUnifiedMatch(req *lq.ReqCancelUnifiedMatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.cancelUnifiedMatch", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -441,9 +918,39 @@ func (c *WebSocketClient) ChangeMainCharacter(req *lq.ReqChangeMainCharacter) (r
 	return
 }
 
+func (c *WebSocketClient) CheckPrivacy(req *lq.ReqCheckPrivacy) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.checkPrivacy", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) ClientMessage(req *lq.ReqClientMessage) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.clientMessage", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CombiningRecycleCraft(req *lq.ReqCombiningRecycleCraft) (resp *lq.ResCombiningRecycleCraft, err error) {
+	respChan := make(chan *lq.ResCombiningRecycleCraft)
+	if err = c.send(".lq.Lobby.combiningRecycleCraft", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -471,9 +978,129 @@ func (c *WebSocketClient) CompleteActivityFlipTask(req *lq.ReqCompleteActivityTa
 	return
 }
 
+func (c *WebSocketClient) CompleteActivityFlipTaskBatch(req *lq.ReqCompleteActivityFlipTaskBatch) (resp *lq.ResCompleteActivityFlipTaskBatch, err error) {
+	respChan := make(chan *lq.ResCompleteActivityFlipTaskBatch)
+	if err = c.send(".lq.Lobby.completeActivityFlipTaskBatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) CompleteActivityTask(req *lq.ReqCompleteActivityTask) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.completeActivityTask", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompleteActivityTaskBatch(req *lq.ReqCompleteActivityTaskBatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.completeActivityTaskBatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompletePeriodActivityTask(req *lq.ReqCompleteActivityTask) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.completePeriodActivityTask", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompletePeriodActivityTaskBatch(req *lq.ReqCompletePeriodActivityTaskBatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.completePeriodActivityTaskBatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompleteRandomActivityTask(req *lq.ReqCompleteActivityTask) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.completeRandomActivityTask", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompleteRandomActivityTaskBatch(req *lq.ReqCompleteActivityTaskBatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.completeRandomActivityTaskBatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompleteSegmentTaskReward(req *lq.ReqCompleteSegmentTaskReward) (resp *lq.ResCompleteSegmentTaskReward, err error) {
+	respChan := make(chan *lq.ResCompleteSegmentTaskReward)
+	if err = c.send(".lq.Lobby.completeSegmentTaskReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CompleteVillageTask(req *lq.ReqCompleteVillageTask) (resp *lq.ResCompleteVillageTask, err error) {
+	respChan := make(chan *lq.ResCompleteVillageTask)
+	if err = c.send(".lq.Lobby.completeVillageTask", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -549,6 +1176,36 @@ func (c *WebSocketClient) CreateAlipayScanOrder(req *lq.ReqCreateAlipayScanOrder
 func (c *WebSocketClient) CreateBillingOrder(req *lq.ReqCreateBillingOrder) (resp *lq.ResCreateBillingOrder, err error) {
 	respChan := make(chan *lq.ResCreateBillingOrder)
 	if err = c.send(".lq.Lobby.createBillingOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateCustomizedContest(req *lq.ReqCreateCustomizedContest) (resp *lq.ResCreateCustomizedContest, err error) {
+	respChan := make(chan *lq.ResCreateCustomizedContest)
+	if err = c.send(".lq.Lobby.createCustomizedContest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateDMMOrder(req *lq.ReqCreateDMMOrder) (resp *lq.ResCreateDmmOrder, err error) {
+	respChan := make(chan *lq.ResCreateDmmOrder)
+	if err = c.send(".lq.Lobby.createDMMOrder", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -651,6 +1308,51 @@ func (c *WebSocketClient) CreateEmailVerifyCode(req *lq.ReqCreateEmailVerifyCode
 	return
 }
 
+func (c *WebSocketClient) CreateGameObserveAuth(req *lq.ReqCreateGameObserveAuth) (resp *lq.ResCreateGameObserveAuth, err error) {
+	respChan := make(chan *lq.ResCreateGameObserveAuth)
+	if err = c.send(".lq.Lobby.createGameObserveAuth", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateGamePlan(req *lq.ReqCreateGamePlan) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.createGamePlan", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateIAPOrder(req *lq.ReqCreateIAPOrder) (resp *lq.ResCreateIAPOrder, err error) {
+	respChan := make(chan *lq.ResCreateIAPOrder)
+	if err = c.send(".lq.Lobby.createIAPOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) CreateJPAuOrder(req *lq.ReqCreateJPAuOrder) (resp *lq.ResCreateJPAuOrder, err error) {
 	respChan := make(chan *lq.ResCreateJPAuOrder)
 	if err = c.send(".lq.Lobby.createJPAuOrder", req, respChan); err != nil {
@@ -684,6 +1386,36 @@ func (c *WebSocketClient) CreateJPCreditCardOrder(req *lq.ReqCreateJPCreditCardO
 func (c *WebSocketClient) CreateJPDocomoOrder(req *lq.ReqCreateJPDocomoOrder) (resp *lq.ResCreateJPDocomoOrder, err error) {
 	respChan := make(chan *lq.ResCreateJPDocomoOrder)
 	if err = c.send(".lq.Lobby.createJPDocomoOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateJPGMOOrder(req *lq.ReqCreateJPGMOOrder) (resp *lq.ResCreateJPGMOOrder, err error) {
+	respChan := make(chan *lq.ResCreateJPGMOOrder)
+	if err = c.send(".lq.Lobby.createJPGMOOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateJPPayPayOrder(req *lq.ReqCreateJPPayPayOrder) (resp *lq.ResCreateJPPayPayOrder, err error) {
+	respChan := make(chan *lq.ResCreateJPPayPayOrder)
+	if err = c.send(".lq.Lobby.createJPPayPayOrder", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -741,9 +1473,144 @@ func (c *WebSocketClient) CreateJPWebMoneyOrder(req *lq.ReqCreateJPWebMoneyOrder
 	return
 }
 
+func (c *WebSocketClient) CreateKRAlipayOrder(req *lq.ReqCreateKRAlipayOrder) (resp *lq.ResCreateKRAlipayOrder, err error) {
+	respChan := make(chan *lq.ResCreateKRAlipayOrder)
+	if err = c.send(".lq.Lobby.createKRAlipayOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateKRJCBOrder(req *lq.ReqCreateKRJCBOrder) (resp *lq.ResCreateKRJCBOrder, err error) {
+	respChan := make(chan *lq.ResCreateKRJCBOrder)
+	if err = c.send(".lq.Lobby.createKRJCBOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateKRMasterCardOrder(req *lq.ReqCreateKRMasterCardOrder) (resp *lq.ResCreateKRMasterCardOrder, err error) {
+	respChan := make(chan *lq.ResCreateKRMasterCardOrder)
+	if err = c.send(".lq.Lobby.createKRMasterCardOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateKRPaypalOrder(req *lq.ReqCreateKRPaypalOrder) (resp *lq.ResCreateKRPaypalOrder, err error) {
+	respChan := make(chan *lq.ResCreateKRPaypalOrder)
+	if err = c.send(".lq.Lobby.createKRPaypalOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateKRVisaOrder(req *lq.ReqCreateKRVisaOrder) (resp *lq.ResCreateKRVisaOrder, err error) {
+	respChan := make(chan *lq.ResCreateKRVisaOrder)
+	if err = c.send(".lq.Lobby.createKRVisaOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateMyCardAndroidOrder(req *lq.ReqCreateMyCardOrder) (resp *lq.ResCreateMyCardOrder, err error) {
+	respChan := make(chan *lq.ResCreateMyCardOrder)
+	if err = c.send(".lq.Lobby.createMyCardAndroidOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateMyCardWebOrder(req *lq.ReqCreateMyCardOrder) (resp *lq.ResCreateMyCardOrder, err error) {
+	respChan := make(chan *lq.ResCreateMyCardOrder)
+	if err = c.send(".lq.Lobby.createMyCardWebOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) CreateNickname(req *lq.ReqCreateNickname) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.createNickname", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreatePaypalOrder(req *lq.ReqCreatePaypalOrder) (resp *lq.ResCreatePaypalOrder, err error) {
+	respChan := make(chan *lq.ResCreatePaypalOrder)
+	if err = c.send(".lq.Lobby.createPaypalOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreatePhoneLoginBind(req *lq.ReqCreatePhoneLoginBind) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.createPhoneLoginBind", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -786,6 +1653,36 @@ func (c *WebSocketClient) CreateRoom(req *lq.ReqCreateRoom) (resp *lq.ResCreateR
 	return
 }
 
+func (c *WebSocketClient) CreateSeerReport(req *lq.ReqCreateSeerReport) (resp *lq.ResCreateSeerReport, err error) {
+	respChan := make(chan *lq.ResCreateSeerReport)
+	if err = c.send(".lq.Lobby.createSeerReport", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateSteamOrder(req *lq.ReqCreateSteamOrder) (resp *lq.ResCreateSteamOrder, err error) {
+	respChan := make(chan *lq.ResCreateSteamOrder)
+	if err = c.send(".lq.Lobby.createSteamOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) CreateWechatAppOrder(req *lq.ReqCreateWechatAppOrder) (resp *lq.ResCreateWechatAppOrder, err error) {
 	respChan := make(chan *lq.ResCreateWechatAppOrder)
 	if err = c.send(".lq.Lobby.createWechatAppOrder", req, respChan); err != nil {
@@ -804,6 +1701,81 @@ func (c *WebSocketClient) CreateWechatAppOrder(req *lq.ReqCreateWechatAppOrder) 
 func (c *WebSocketClient) CreateWechatNativeOrder(req *lq.ReqCreateWechatNativeOrder) (resp *lq.ResCreateWechatNativeOrder, err error) {
 	respChan := make(chan *lq.ResCreateWechatNativeOrder)
 	if err = c.send(".lq.Lobby.createWechatNativeOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateXsollaOrder(req *lq.ReqCreateXsollaOrder) (resp *lq.ResCreateXsollaOrder, err error) {
+	respChan := make(chan *lq.ResCreateXsollaOrder)
+	if err = c.send(".lq.Lobby.createXsollaOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateXsollaV4Order(req *lq.ReqCreateXsollaOrder) (resp *lq.ResCreateXsollaOrder, err error) {
+	respChan := make(chan *lq.ResCreateXsollaOrder)
+	if err = c.send(".lq.Lobby.createXsollaV4Order", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateYostarSDKOrder(req *lq.ReqCreateYostarOrder) (resp *lq.ResCreateYostarOrder, err error) {
+	respChan := make(chan *lq.ResCreateYostarOrder)
+	if err = c.send(".lq.Lobby.createYostarSDKOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) CreateYostarV4SDKOrder(req *lq.ReqCreateYostarV4SDKOrder) (resp *lq.ResCreateYostarV4SDKOrder, err error) {
+	respChan := make(chan *lq.ResCreateYostarV4SDKOrder)
+	if err = c.send(".lq.Lobby.createYostarV4SDKOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) DeleteAccount(req *lq.ReqCommon) (resp *lq.ResDeleteAccount, err error) {
+	respChan := make(chan *lq.ResDeleteAccount)
+	if err = c.send(".lq.Lobby.deleteAccount", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -846,6 +1818,51 @@ func (c *WebSocketClient) DeleteMail(req *lq.ReqDeleteMail) (resp *lq.ResCommon,
 	return
 }
 
+func (c *WebSocketClient) DeliverAA32Order(req *lq.ReqDeliverAA32Order) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.deliverAA32Order", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) DigMine(req *lq.ReqDigMine) (resp *lq.ResDigMine, err error) {
+	respChan := make(chan *lq.ResDigMine)
+	if err = c.send(".lq.Lobby.digMine", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) DmmPreLogin(req *lq.ReqDMMPreLogin) (resp *lq.ResDMMPreLogin, err error) {
+	respChan := make(chan *lq.ResDMMPreLogin)
+	if err = c.send(".lq.Lobby.dmmPreLogin", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) DoActivitySignIn(req *lq.ReqDoActivitySignIn) (resp *lq.ResDoActivitySignIn, err error) {
 	respChan := make(chan *lq.ResDoActivitySignIn)
 	if err = c.send(".lq.Lobby.doActivitySignIn", req, respChan); err != nil {
@@ -876,9 +1893,39 @@ func (c *WebSocketClient) DoDailySignIn(req *lq.ReqCommon) (resp *lq.ResCommon, 
 	return
 }
 
+func (c *WebSocketClient) DressingStatus(req *lq.ReqRoomDressing) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.dressingStatus", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) EmailLogin(req *lq.ReqEmailLogin) (resp *lq.ResLogin, err error) {
 	respChan := make(chan *lq.ResLogin)
 	if err = c.send(".lq.Lobby.emailLogin", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) EnterArena(req *lq.ReqEnterArena) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.enterArena", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -951,9 +1998,84 @@ func (c *WebSocketClient) ExchangeCurrency(req *lq.ReqExchangeCurrency) (resp *l
 	return
 }
 
+func (c *WebSocketClient) ExchangeDiamond(req *lq.ReqExchangeCurrency) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.exchangeDiamond", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FastLogin(req *lq.ReqFastLogin) (resp *lq.ResFastLogin, err error) {
+	respChan := make(chan *lq.ResFastLogin)
+	if err = c.send(".lq.Lobby.fastLogin", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FeedActivityFeed(req *lq.ReqFeedActivityFeed) (resp *lq.ResFeedActivityFeed, err error) {
+	respChan := make(chan *lq.ResFeedActivityFeed)
+	if err = c.send(".lq.Lobby.feedActivityFeed", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchABMatchInfo(req *lq.ReqCommon) (resp *lq.ResFetchABMatch, err error) {
+	respChan := make(chan *lq.ResFetchABMatch)
+	if err = c.send(".lq.Lobby.fetchABMatchInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchAccountActivityData(req *lq.ReqCommon) (resp *lq.ResAccountActivityData, err error) {
 	respChan := make(chan *lq.ResAccountActivityData)
 	if err = c.send(".lq.Lobby.fetchAccountActivityData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAccountChallengeRankInfo(req *lq.ReqAccountInfo) (resp *lq.ResAccountChallengeRankInfo, err error) {
+	respChan := make(chan *lq.ResAccountChallengeRankInfo)
+	if err = c.send(".lq.Lobby.fetchAccountChallengeRankInfo", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -975,12 +2097,45 @@ func (c *WebSocketClient) FetchAccountCharacterInfo(req *lq.ReqCommon) (resp *lq
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
 	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAccountGameHuRecords(req *lq.ReqFetchAccountGameHuRecords) (resp *lq.ResFetchAccountGameHuRecords, err error) {
+	respChan := make(chan *lq.ResFetchAccountGameHuRecords)
+	if err = c.send(".lq.Lobby.fetchAccountGameHuRecords", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
 	return
 }
 
 func (c *WebSocketClient) FetchAccountInfo(req *lq.ReqAccountInfo) (resp *lq.ResAccountInfo, err error) {
 	respChan := make(chan *lq.ResAccountInfo)
 	if err = c.send(".lq.Lobby.fetchAccountInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAccountInfoExtra(req *lq.ReqFetchAccountInfoExtra) (resp *lq.ResFetchAccountInfoExtra, err error) {
+	respChan := make(chan *lq.ResFetchAccountInfoExtra)
+	if err = c.send(".lq.Lobby.fetchAccountInfoExtra", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1053,6 +2208,36 @@ func (c *WebSocketClient) FetchAchievement(req *lq.ReqCommon) (resp *lq.ResAchie
 	return
 }
 
+func (c *WebSocketClient) FetchAchievementRate(req *lq.ReqCommon) (resp *lq.ResFetchAchievementRate, err error) {
+	respChan := make(chan *lq.ResFetchAchievementRate)
+	if err = c.send(".lq.Lobby.fetchAchievementRate", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchActivityBuff(req *lq.ReqCommon) (resp *lq.ResActivityBuff, err error) {
+	respChan := make(chan *lq.ResActivityBuff)
+	if err = c.send(".lq.Lobby.fetchActivityBuff", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchActivityFlipInfo(req *lq.ReqFetchActivityFlipInfo) (resp *lq.ResFetchActivityFlipInfo, err error) {
 	respChan := make(chan *lq.ResFetchActivityFlipInfo)
 	if err = c.send(".lq.Lobby.fetchActivityFlipInfo", req, respChan); err != nil {
@@ -1061,6 +2246,24 @@ func (c *WebSocketClient) FetchActivityFlipInfo(req *lq.ReqFetchActivityFlipInfo
 	resp = <-respChan
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchActivityInterval(req *lq.ReqCommon) (resp *lq.ResFetchActivityInterval, err error) {
+	respChan := make(chan *lq.ResFetchActivityInterval)
+	if err = c.send(".lq.Lobby.fetchActivityInterval", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
 	}
 	return
 }
@@ -1080,9 +2283,69 @@ func (c *WebSocketClient) FetchActivityList(req *lq.ReqCommon) (resp *lq.ResActi
 	return
 }
 
-func (c *WebSocketClient) FetchAnnouncement(req *lq.ReqCommon) (resp *lq.ResAnnouncement, err error) {
+func (c *WebSocketClient) FetchActivityRank(req *lq.ReqFetchActivityRank) (resp *lq.ResFetchActivityRank, err error) {
+	respChan := make(chan *lq.ResFetchActivityRank)
+	if err = c.send(".lq.Lobby.fetchActivityRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAllCommonViews(req *lq.ReqCommon) (resp *lq.ResAllcommonViews, err error) {
+	respChan := make(chan *lq.ResAllcommonViews)
+	if err = c.send(".lq.Lobby.fetchAllCommonViews", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAmuletActivityData(req *lq.ReqFetchAmuletActivityData) (resp *lq.ResFetchAmuletActivityData, err error) {
+	respChan := make(chan *lq.ResFetchAmuletActivityData)
+	if err = c.send(".lq.Lobby.fetchAmuletActivityData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAnnouncement(req *lq.ReqFetchAnnouncement) (resp *lq.ResAnnouncement, err error) {
 	respChan := make(chan *lq.ResAnnouncement)
 	if err = c.send(".lq.Lobby.fetchAnnouncement", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchAnnualReportInfo(req *lq.ReqCommon) (resp *lq.ResFetchAnnualReportInfo, err error) {
+	respChan := make(chan *lq.ResFetchAnnualReportInfo)
+	if err = c.send(".lq.Lobby.fetchAnnualReportInfo", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1098,6 +2361,81 @@ func (c *WebSocketClient) FetchAnnouncement(req *lq.ReqCommon) (resp *lq.ResAnno
 func (c *WebSocketClient) FetchBagInfo(req *lq.ReqCommon) (resp *lq.ResBagInfo, err error) {
 	respChan := make(chan *lq.ResBagInfo)
 	if err = c.send(".lq.Lobby.fetchBagInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchBannerActivityData(req *lq.ReqFetchBannerActivityData) (resp *lq.ResFetchBannerActivityData, err error) {
+	respChan := make(chan *lq.ResFetchBannerActivityData)
+	if err = c.send(".lq.Lobby.fetchBannerActivityData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchBingoActivityData(req *lq.ReqFetchBingoActivityData) (resp *lq.ResFetchBingoActivityData, err error) {
+	respChan := make(chan *lq.ResFetchBingoActivityData)
+	if err = c.send(".lq.Lobby.fetchBingoActivityData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchChallengeInfo(req *lq.ReqCommon) (resp *lq.ResFetchChallengeInfo, err error) {
+	respChan := make(chan *lq.ResFetchChallengeInfo)
+	if err = c.send(".lq.Lobby.fetchChallengeInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchChallengeLeaderboard(req *lq.ReqChallangeLeaderboard) (resp *lq.ResChallengeLeaderboard, err error) {
+	respChan := make(chan *lq.ResChallengeLeaderboard)
+	if err = c.send(".lq.Lobby.fetchChallengeLeaderboard", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchChallengeSeason(req *lq.ReqCommon) (resp *lq.ResChallengeSeasonInfo, err error) {
+	respChan := make(chan *lq.ResChallengeSeasonInfo)
+	if err = c.send(".lq.Lobby.fetchChallengeSeason", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1133,6 +2471,9 @@ func (c *WebSocketClient) FetchClientValue(req *lq.ReqCommon) (resp *lq.ResClien
 	resp = <-respChan
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
 	}
 	return
 }
@@ -1212,9 +2553,84 @@ func (c *WebSocketClient) FetchCommonView(req *lq.ReqCommon) (resp *lq.ResCommon
 	return
 }
 
+func (c *WebSocketClient) FetchCommonViews(req *lq.ReqCommonViews) (resp *lq.ResCommonViews, err error) {
+	respChan := make(chan *lq.ResCommonViews)
+	if err = c.send(".lq.Lobby.fetchCommonViews", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchConnectionInfo(req *lq.ReqCommon) (resp *lq.ResConnectionInfo, err error) {
 	respChan := make(chan *lq.ResConnectionInfo)
 	if err = c.send(".lq.Lobby.fetchConnectionInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchContestPlayerRank(req *lq.ReqFetchContestPlayerRank) (resp *lq.ResFetchContestPlayerRank, err error) {
+	respChan := make(chan *lq.ResFetchContestPlayerRank)
+	if err = c.send(".lq.Lobby.fetchContestPlayerRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchContestTeamMember(req *lq.ReqFetchContestTeamMember) (resp *lq.ResFetchContestTeamMember, err error) {
+	respChan := make(chan *lq.ResFetchContestTeamMember)
+	if err = c.send(".lq.Lobby.fetchContestTeamMember", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchContestTeamPlayerRank(req *lq.ReqFetchContestTeamPlayerRank) (resp *lq.ResFetchContestPlayerRank, err error) {
+	respChan := make(chan *lq.ResFetchContestPlayerRank)
+	if err = c.send(".lq.Lobby.fetchContestTeamPlayerRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchContestTeamRank(req *lq.ReqFetchContestTeamRank) (resp *lq.ResFetchContestTeamRank, err error) {
+	respChan := make(chan *lq.ResFetchContestTeamRank)
+	if err = c.send(".lq.Lobby.fetchContestTeamRank", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1242,9 +2658,9 @@ func (c *WebSocketClient) FetchCurrentMatchInfo(req *lq.ReqCurrentMatchInfo) (re
 	return
 }
 
-func (c *WebSocketClient) FetchCustomizedContestByContestId(req *lq.ReqFetchCustomizedContestByContestId) (resp *lq.ResFetchCustomizedContestByContestId, err error) {
-	respChan := make(chan *lq.ResFetchCustomizedContestByContestId)
-	if err = c.send(".lq.Lobby.fetchCustomizedContestByContestId", req, respChan); err != nil {
+func (c *WebSocketClient) FetchCustomizedContestAuthInfo(req *lq.ReqFetchCustomizedContestAuthInfo) (resp *lq.ResFetchCustomizedContestAuthInfo, err error) {
+	respChan := make(chan *lq.ResFetchCustomizedContestAuthInfo)
+	if err = c.send(".lq.Lobby.fetchCustomizedContestAuthInfo", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1257,9 +2673,9 @@ func (c *WebSocketClient) FetchCustomizedContestByContestId(req *lq.ReqFetchCust
 	return
 }
 
-func (c *WebSocketClient) FetchCustomizedContestExtendInfo(req *lq.ReqFetchCustomizedContestExtendInfo) (resp *lq.ResFetchCustomizedContestExtendInfo, err error) {
-	respChan := make(chan *lq.ResFetchCustomizedContestExtendInfo)
-	if err = c.send(".lq.Lobby.fetchCustomizedContestExtendInfo", req, respChan); err != nil {
+func (c *WebSocketClient) FetchCustomizedContestByContestId(req *lq.ReqFetchCustomizedContestByContestId) (resp *lq.ResFetchCustomizedContestByContestId, err error) {
+	respChan := make(chan *lq.ResFetchCustomizedContestByContestId)
+	if err = c.send(".lq.Lobby.fetchCustomizedContestByContestId", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1377,6 +2793,21 @@ func (c *WebSocketClient) FetchFriendApplyList(req *lq.ReqCommon) (resp *lq.ResF
 	return
 }
 
+func (c *WebSocketClient) FetchFriendGiftActivityData(req *lq.ReqFetchFriendGiftActivityData) (resp *lq.ResFetchFriendGiftActivityData, err error) {
+	respChan := make(chan *lq.ResFetchFriendGiftActivityData)
+	if err = c.send(".lq.Lobby.fetchFriendGiftActivityData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchFriendList(req *lq.ReqCommon) (resp *lq.ResFriendList, err error) {
 	respChan := make(chan *lq.ResFriendList)
 	if err = c.send(".lq.Lobby.fetchFriendList", req, respChan); err != nil {
@@ -1437,6 +2868,21 @@ func (c *WebSocketClient) FetchGameLiveList(req *lq.ReqGameLiveList) (resp *lq.R
 	return
 }
 
+func (c *WebSocketClient) FetchGamePointRank(req *lq.ReqGamePointRank) (resp *lq.ResGamePointRank, err error) {
+	respChan := make(chan *lq.ResGamePointRank)
+	if err = c.send(".lq.Lobby.fetchGamePointRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchGameRecord(req *lq.ReqGameRecord) (resp *lq.ResGameRecord, err error) {
 	respChan := make(chan *lq.ResGameRecord)
 	if err = c.send(".lq.Lobby.fetchGameRecord", req, respChan); err != nil {
@@ -1467,6 +2913,21 @@ func (c *WebSocketClient) FetchGameRecordList(req *lq.ReqGameRecordList) (resp *
 	return
 }
 
+func (c *WebSocketClient) FetchGameRecordListV2(req *lq.ReqGameRecordListV2) (resp *lq.ResGameRecordListV2, err error) {
+	respChan := make(chan *lq.ResGameRecordListV2)
+	if err = c.send(".lq.Lobby.fetchGameRecordListV2", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchGameRecordsDetail(req *lq.ReqGameRecordsDetail) (resp *lq.ResGameRecordsDetail, err error) {
 	respChan := make(chan *lq.ResGameRecordsDetail)
 	if err = c.send(".lq.Lobby.fetchGameRecordsDetail", req, respChan); err != nil {
@@ -1482,9 +2943,84 @@ func (c *WebSocketClient) FetchGameRecordsDetail(req *lq.ReqGameRecordsDetail) (
 	return
 }
 
+func (c *WebSocketClient) FetchGameRecordsDetailV2(req *lq.ReqGameRecordsDetailV2) (resp *lq.ResGameRecordsDetailV2, err error) {
+	respChan := make(chan *lq.ResGameRecordsDetailV2)
+	if err = c.send(".lq.Lobby.fetchGameRecordsDetailV2", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchGamingInfo(req *lq.ReqCommon) (resp *lq.ResFetchGamingInfo, err error) {
+	respChan := make(chan *lq.ResFetchGamingInfo)
+	if err = c.send(".lq.Lobby.fetchGamingInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchIDCardInfo(req *lq.ReqCommon) (resp *lq.ResIDCardInfo, err error) {
 	respChan := make(chan *lq.ResIDCardInfo)
 	if err = c.send(".lq.Lobby.fetchIDCardInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchInfo(req *lq.ReqCommon) (resp *lq.ResFetchInfo, err error) {
+	respChan := make(chan *lq.ResFetchInfo)
+	if err = c.send(".lq.Lobby.fetchInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchJPCommonCreditCardOrder(req *lq.ReqFetchJPCommonCreditCardOrder) (resp *lq.ResFetchJPCommonCreditCardOrder, err error) {
+	respChan := make(chan *lq.ResFetchJPCommonCreditCardOrder)
+	if err = c.send(".lq.Lobby.fetchJPCommonCreditCardOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchLastPrivacy(req *lq.ReqFetchLastPrivacy) (resp *lq.ResFetchLastPrivacy, err error) {
+	respChan := make(chan *lq.ResFetchLastPrivacy)
+	if err = c.send(".lq.Lobby.fetchLastPrivacy", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1527,6 +3063,51 @@ func (c *WebSocketClient) FetchMailInfo(req *lq.ReqCommon) (resp *lq.ResMailInfo
 	return
 }
 
+func (c *WebSocketClient) FetchMaintainNotice(req *lq.ReqCommon) (resp *lq.ResFetchMaintainNotice, err error) {
+	respChan := make(chan *lq.ResFetchMaintainNotice)
+	if err = c.send(".lq.Lobby.fetchMaintainNotice", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchManagerCustomizedContest(req *lq.ReqFetchManagerCustomizedContest) (resp *lq.ResFetchManagerCustomizedContest, err error) {
+	respChan := make(chan *lq.ResFetchManagerCustomizedContest)
+	if err = c.send(".lq.Lobby.fetchManagerCustomizedContest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchManagerCustomizedContestList(req *lq.ReqFetchmanagerCustomizedContestList) (resp *lq.ResFetchManagerCustomizedContestList, err error) {
+	respChan := make(chan *lq.ResFetchManagerCustomizedContestList)
+	if err = c.send(".lq.Lobby.fetchManagerCustomizedContestList", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchMisc(req *lq.ReqCommon) (resp *lq.ResMisc, err error) {
 	respChan := make(chan *lq.ResMisc)
 	if err = c.send(".lq.Lobby.fetchMisc", req, respChan); err != nil {
@@ -1551,6 +3132,9 @@ func (c *WebSocketClient) FetchModNicknameTime(req *lq.ReqCommon) (resp *lq.ResM
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
 	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
 	return
 }
 
@@ -1563,12 +3147,90 @@ func (c *WebSocketClient) FetchMonthTicketInfo(req *lq.ReqCommon) (resp *lq.ResM
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
 	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
 	return
 }
 
 func (c *WebSocketClient) FetchMultiAccountBrief(req *lq.ReqMultiAccountId) (resp *lq.ResMultiAccountBrief, err error) {
 	respChan := make(chan *lq.ResMultiAccountBrief)
 	if err = c.send(".lq.Lobby.fetchMultiAccountBrief", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchMutiChallengeLevel(req *lq.ReqMutiChallengeLevel) (resp *lq.ResMutiChallengeLevel, err error) {
+	respChan := make(chan *lq.ResMutiChallengeLevel)
+	if err = c.send(".lq.Lobby.fetchMutiChallengeLevel", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchNextGameRecordList(req *lq.ReqNextGameRecordList) (resp *lq.ResNextGameRecordList, err error) {
+	respChan := make(chan *lq.ResNextGameRecordList)
+	if err = c.send(".lq.Lobby.fetchNextGameRecordList", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchOBToken(req *lq.ReqFetchOBToken) (resp *lq.ResFetchOBToken, err error) {
+	respChan := make(chan *lq.ResFetchOBToken)
+	if err = c.send(".lq.Lobby.fetchOBToken", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchOauth2Info(req *lq.ReqFetchOauth2) (resp *lq.ResFetchOauth2, err error) {
+	respChan := make(chan *lq.ResFetchOauth2)
+	if err = c.send(".lq.Lobby.fetchOauth2Info", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchPhoneLoginBind(req *lq.ReqCommon) (resp *lq.ResFetchPhoneLoginBind, err error) {
+	respChan := make(chan *lq.ResFetchPhoneLoginBind)
+	if err = c.send(".lq.Lobby.fetchPhoneLoginBind", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1596,9 +3258,159 @@ func (c *WebSocketClient) FetchPlatformProducts(req *lq.ReqPlatformBillingProduc
 	return
 }
 
+func (c *WebSocketClient) FetchProgressRewardActivityInfo(req *lq.ReqFetchProgressRewardActivityInfo) (resp *lq.ResFetchProgressRewardActivityInfo, err error) {
+	respChan := make(chan *lq.ResFetchProgressRewardActivityInfo)
+	if err = c.send(".lq.Lobby.fetchProgressRewardActivityInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchQuestionnaireDetail(req *lq.ReqFetchQuestionnaireDetail) (resp *lq.ResFetchQuestionnaireDetail, err error) {
+	respChan := make(chan *lq.ResFetchQuestionnaireDetail)
+	if err = c.send(".lq.Lobby.fetchQuestionnaireDetail", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchQuestionnaireList(req *lq.ReqFetchQuestionnaireList) (resp *lq.ResFetchQuestionnaireList, err error) {
+	respChan := make(chan *lq.ResFetchQuestionnaireList)
+	if err = c.send(".lq.Lobby.fetchQuestionnaireList", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchQueueInfo(req *lq.ReqCommon) (resp *lq.ResFetchQueueInfo, err error) {
+	respChan := make(chan *lq.ResFetchQueueInfo)
+	if err = c.send(".lq.Lobby.fetchQueueInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchRPGBattleHistory(req *lq.ReqFetchRPGBattleHistory) (resp *lq.ResFetchRPGBattleHistory, err error) {
+	respChan := make(chan *lq.ResFetchRPGBattleHistory)
+	if err = c.send(".lq.Lobby.fetchRPGBattleHistory", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchRPGBattleHistoryV2(req *lq.ReqFetchRPGBattleHistory) (resp *lq.ResFetchRPGBattleHistoryV2, err error) {
+	respChan := make(chan *lq.ResFetchRPGBattleHistoryV2)
+	if err = c.send(".lq.Lobby.fetchRPGBattleHistoryV2", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchRandomCharacter(req *lq.ReqCommon) (resp *lq.ResRandomCharacter, err error) {
+	respChan := make(chan *lq.ResRandomCharacter)
+	if err = c.send(".lq.Lobby.fetchRandomCharacter", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchRankPointLeaderboard(req *lq.ReqFetchRankPointLeaderboard) (resp *lq.ResFetchRankPointLeaderboard, err error) {
 	respChan := make(chan *lq.ResFetchRankPointLeaderboard)
 	if err = c.send(".lq.Lobby.fetchRankPointLeaderboard", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchReadyPlayerList(req *lq.ReqFetchReadyPlayerList) (resp *lq.ResFetchReadyPlayerList, err error) {
+	respChan := make(chan *lq.ResFetchReadyPlayerList)
+	if err = c.send(".lq.Lobby.fetchReadyPlayerList", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchRecentFriend(req *lq.ReqCommon) (resp *lq.ResFetchrecentFriend, err error) {
+	respChan := make(chan *lq.ResFetchrecentFriend)
+	if err = c.send(".lq.Lobby.fetchRecentFriend", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchRefundOrder(req *lq.ReqCommon) (resp *lq.ResFetchRefundOrder, err error) {
+	respChan := make(chan *lq.ResFetchRefundOrder)
+	if err = c.send(".lq.Lobby.fetchRefundOrder", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1626,14 +3438,17 @@ func (c *WebSocketClient) FetchReviveCoinInfo(req *lq.ReqCommon) (resp *lq.ResRe
 	return
 }
 
-func (c *WebSocketClient) FetchRollingNotice(req *lq.ReqCommon) (resp *lq.ReqRollingNotice, err error) {
-	respChan := make(chan *lq.ReqRollingNotice)
+func (c *WebSocketClient) FetchRollingNotice(req *lq.ReqFetchRollingNotice) (resp *lq.ResFetchRollingNotice, err error) {
+	respChan := make(chan *lq.ResFetchRollingNotice)
 	if err = c.send(".lq.Lobby.fetchRollingNotice", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
 	}
 	return
 }
@@ -1653,6 +3468,78 @@ func (c *WebSocketClient) FetchRoom(req *lq.ReqCommon) (resp *lq.ResSelfRoom, er
 	return
 }
 
+func (c *WebSocketClient) FetchSeerInfo(req *lq.ReqCommon) (resp *lq.ResFetchSeerInfo, err error) {
+	respChan := make(chan *lq.ResFetchSeerInfo)
+	if err = c.send(".lq.Lobby.fetchSeerInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchSeerReport(req *lq.ReqFetchSeerReport) (resp *lq.ResFetchSeerReport, err error) {
+	respChan := make(chan *lq.ResFetchSeerReport)
+	if err = c.send(".lq.Lobby.fetchSeerReport", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchSeerReportList(req *lq.ReqCommon) (resp *lq.ResFetchSeerReportList, err error) {
+	respChan := make(chan *lq.ResFetchSeerReportList)
+	if err = c.send(".lq.Lobby.fetchSeerReportList", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchSelfGamePointRank(req *lq.ReqGamePointRank) (resp *lq.ResFetchSelfGamePointRank, err error) {
+	respChan := make(chan *lq.ResFetchSelfGamePointRank)
+	if err = c.send(".lq.Lobby.fetchSelfGamePointRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchServerMaintenanceInfo(req *lq.ReqCommon) (resp *lq.ResFetchServerMaintenanceInfo, err error) {
+	respChan := make(chan *lq.ResFetchServerMaintenanceInfo)
+	if err = c.send(".lq.Lobby.fetchServerMaintenanceInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	return
+}
+
 func (c *WebSocketClient) FetchServerSettings(req *lq.ReqCommon) (resp *lq.ResServerSettings, err error) {
 	respChan := make(chan *lq.ResServerSettings)
 	if err = c.send(".lq.Lobby.fetchServerSettings", req, respChan); err != nil {
@@ -1661,6 +3548,9 @@ func (c *WebSocketClient) FetchServerSettings(req *lq.ReqCommon) (resp *lq.ResSe
 	resp = <-respChan
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
 	}
 	return
 }
@@ -1674,12 +3564,60 @@ func (c *WebSocketClient) FetchServerTime(req *lq.ReqCommon) (resp *lq.ResServer
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
 	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
 	return
 }
 
 func (c *WebSocketClient) FetchShopInfo(req *lq.ReqCommon) (resp *lq.ResShopInfo, err error) {
 	respChan := make(chan *lq.ResShopInfo)
 	if err = c.send(".lq.Lobby.fetchShopInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchShopInterval(req *lq.ReqCommon) (resp *lq.ResFetchShopInterval, err error) {
+	respChan := make(chan *lq.ResFetchShopInterval)
+	if err = c.send(".lq.Lobby.fetchShopInterval", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchSimulationGameRank(req *lq.ReqFetchSimulationGameRank) (resp *lq.ResFetchSimulationGameRank, err error) {
+	respChan := make(chan *lq.ResFetchSimulationGameRank)
+	if err = c.send(".lq.Lobby.fetchSimulationGameRank", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FetchSimulationGameRecord(req *lq.ReqFetchSimulationGameRecord) (resp *lq.ResFetchSimulationGameRecord, err error) {
+	respChan := make(chan *lq.ResFetchSimulationGameRecord)
+	if err = c.send(".lq.Lobby.fetchSimulationGameRecord", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1722,6 +3660,36 @@ func (c *WebSocketClient) FetchVipReward(req *lq.ReqCommon) (resp *lq.ResVipRewa
 	return
 }
 
+func (c *WebSocketClient) FetchVoteActivity(req *lq.ReqFetchVoteActivity) (resp *lq.ResFetchVoteActivity, err error) {
+	respChan := make(chan *lq.ResFetchVoteActivity)
+	if err = c.send(".lq.Lobby.fetchVoteActivity", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) FinishCombiningOrder(req *lq.ReqFinishCombiningOrder) (resp *lq.ResFinishCombiningOrder, err error) {
+	respChan := make(chan *lq.ResFinishCombiningOrder)
+	if err = c.send(".lq.Lobby.finishCombiningOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) FollowCustomizedContest(req *lq.ReqTargetCustomizedContest) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.followCustomizedContest", req, respChan); err != nil {
@@ -1737,9 +3705,39 @@ func (c *WebSocketClient) FollowCustomizedContest(req *lq.ReqTargetCustomizedCon
 	return
 }
 
+func (c *WebSocketClient) ForceCompleteChallengeTask(req *lq.ReqForceCompleteChallengeTask) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.forceCompleteChallengeTask", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) GainAccumulatedPointActivityReward(req *lq.ReqGainAccumulatedPointActivityReward) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.gainAccumulatedPointActivityReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) GainMultiPointActivityReward(req *lq.ReqGainMultiPointActivityReward) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.gainMultiPointActivityReward", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1812,6 +3810,66 @@ func (c *WebSocketClient) GameMasterCommand(req *lq.ReqGMCommand) (resp *lq.ResC
 	return
 }
 
+func (c *WebSocketClient) GenerateAnnualReportToken(req *lq.ReqGenerateAnnualReportToken) (resp *lq.ResGenerateAnnualReportToken, err error) {
+	respChan := make(chan *lq.ResGenerateAnnualReportToken)
+	if err = c.send(".lq.Lobby.generateAnnualReportToken", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) GenerateCombiningCraft(req *lq.ReqGenerateCombiningCraft) (resp *lq.ResGenerateCombiningCraft, err error) {
+	respChan := make(chan *lq.ResGenerateCombiningCraft)
+	if err = c.send(".lq.Lobby.generateCombiningCraft", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) GenerateContestManagerLoginCode(req *lq.ReqCommon) (resp *lq.ResGenerateContestManagerLoginCode, err error) {
+	respChan := make(chan *lq.ResGenerateContestManagerLoginCode)
+	if err = c.send(".lq.Lobby.generateContestManagerLoginCode", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) GetFriendVillageData(req *lq.ReqGetFriendVillageData) (resp *lq.ResGetFriendVillageData, err error) {
+	respChan := make(chan *lq.ResGetFriendVillageData)
+	if err = c.send(".lq.Lobby.getFriendVillageData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) GoNextShiLian(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.goNextShiLian", req, respChan); err != nil {
@@ -1857,6 +3915,81 @@ func (c *WebSocketClient) Heatbeat(req *lq.ReqHeatBeat) (resp *lq.ResCommon, err
 	return
 }
 
+func (c *WebSocketClient) IslandActivityBuy(req *lq.ReqIslandActivityBuy) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.islandActivityBuy", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) IslandActivityMove(req *lq.ReqIslandActivityMove) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.islandActivityMove", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) IslandActivitySell(req *lq.ReqIslandActivitySell) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.islandActivitySell", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) IslandActivityTidyBag(req *lq.ReqIslandActivityTidyBag) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.islandActivityTidyBag", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) IslandActivityUnlockBagGrid(req *lq.ReqIslandActivityUnlockBagGrid) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.islandActivityUnlockBagGrid", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) JoinCustomizedContestChatRoom(req *lq.ReqJoinCustomizedContestChatRoom) (resp *lq.ResJoinCustomizedContestChatRoom, err error) {
 	respChan := make(chan *lq.ResJoinCustomizedContestChatRoom)
 	if err = c.send(".lq.Lobby.joinCustomizedContestChatRoom", req, respChan); err != nil {
@@ -1875,21 +4008,6 @@ func (c *WebSocketClient) JoinCustomizedContestChatRoom(req *lq.ReqJoinCustomize
 func (c *WebSocketClient) JoinRoom(req *lq.ReqJoinRoom) (resp *lq.ResJoinRoom, err error) {
 	respChan := make(chan *lq.ResJoinRoom)
 	if err = c.send(".lq.Lobby.joinRoom", req, respChan); err != nil {
-		return
-	}
-	resp = <-respChan
-	if resp == nil {
-		return nil, fmt.Errorf("empty response")
-	}
-	if resp.Error != nil {
-		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
-	}
-	return
-}
-
-func (c *WebSocketClient) KickPlayer(req *lq.ReqRoomKick) (resp *lq.ResCommon, err error) {
-	respChan := make(chan *lq.ResCommon)
-	if err = c.send(".lq.Lobby.kickPlayer", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -1962,6 +4080,36 @@ func (c *WebSocketClient) LeaveRoom(req *lq.ReqCommon) (resp *lq.ResCommon, err 
 	return
 }
 
+func (c *WebSocketClient) LikeSNS(req *lq.ReqLikeSNS) (resp *lq.ResLikeSNS, err error) {
+	respChan := make(chan *lq.ResLikeSNS)
+	if err = c.send(".lq.Lobby.likeSNS", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) LogReport(req *lq.ReqLogReport) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.logReport", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) Login(req *lq.ReqLogin) (resp *lq.ResLogin, err error) {
 	respChan := make(chan *lq.ResLogin)
 	if err = c.send(".lq.Lobby.login", req, respChan); err != nil {
@@ -1992,9 +4140,54 @@ func (c *WebSocketClient) LoginBeat(req *lq.ReqLoginBeat) (resp *lq.ResCommon, e
 	return
 }
 
+func (c *WebSocketClient) LoginSuccess(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.loginSuccess", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) Logout(req *lq.ReqLogout) (resp *lq.ResLogout, err error) {
 	respChan := make(chan *lq.ResLogout)
 	if err = c.send(".lq.Lobby.logout", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MarathonActivityFinishRace(req *lq.ReqMarathonActivityFinishRace) (resp *lq.ResMarathonActivityFinishRace, err error) {
+	respChan := make(chan *lq.ResMarathonActivityFinishRace)
+	if err = c.send(".lq.Lobby.marathonActivityFinishRace", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MarathonActivityStartRace(req *lq.ReqMarathonActivityStartRace) (resp *lq.ResMarathonActivityStartRace, err error) {
+	respChan := make(chan *lq.ResMarathonActivityStartRace)
+	if err = c.send(".lq.Lobby.marathonActivityStartRace", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2025,6 +4218,141 @@ func (c *WebSocketClient) MatchGame(req *lq.ReqJoinMatchQueue) (resp *lq.ResComm
 func (c *WebSocketClient) MatchShiLian(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.matchShiLian", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityEquipFusion(req *lq.ReqMMOActivityEquipFusion) (resp *lq.ResMMOActivityEquipFusion, err error) {
+	respChan := make(chan *lq.ResMMOActivityEquipFusion)
+	if err = c.send(".lq.Lobby.mmoActivityEquipFusion", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityFetchData(req *lq.ReqMMOActivityFetchData) (resp *lq.ResMMOActivityFetchData, err error) {
+	respChan := make(chan *lq.ResMMOActivityFetchData)
+	if err = c.send(".lq.Lobby.mmoActivityFetchData", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityFinishBattle(req *lq.ReqMMOActivityFinishBattle) (resp *lq.ResMMOActivityFinishBattle, err error) {
+	respChan := make(chan *lq.ResMMOActivityFinishBattle)
+	if err = c.send(".lq.Lobby.mmoActivityFinishBattle", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityReceiveSupportReward(req *lq.ReqMMOActivityReceiveSupportReward) (resp *lq.ResMMOActivityReceiveSupportReward, err error) {
+	respChan := make(chan *lq.ResMMOActivityReceiveSupportReward)
+	if err = c.send(".lq.Lobby.mmoActivityReceiveSupportReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivitySetCharacter(req *lq.ReqMMOActivitySetCharacter) (resp *lq.ResMMOActivitySetCharacter, err error) {
+	respChan := make(chan *lq.ResMMOActivitySetCharacter)
+	if err = c.send(".lq.Lobby.mmoActivitySetCharacter", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivitySetEquip(req *lq.ReqMMOActivitySetEquip) (resp *lq.ResMMOActivitySetEquip, err error) {
+	respChan := make(chan *lq.ResMMOActivitySetEquip)
+	if err = c.send(".lq.Lobby.mmoActivitySetEquip", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivitySetTeamMember(req *lq.ReqMMOActivitySetTeamMember) (resp *lq.ResMMOActivitySetTeamMember, err error) {
+	respChan := make(chan *lq.ResMMOActivitySetTeamMember)
+	if err = c.send(".lq.Lobby.mmoActivitySetTeamMember", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityStartBattle(req *lq.ReqMMOActivityStartBattle) (resp *lq.ResMMOActivityStartBattle, err error) {
+	respChan := make(chan *lq.ResMMOActivityStartBattle)
+	if err = c.send(".lq.Lobby.mmoActivityStartBattle", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) MmoActivityUpdateFriendList(req *lq.ReqMMOActivityUpdatehFriendList) (resp *lq.ResMMOActivityUpdatehFriendList, err error) {
+	respChan := make(chan *lq.ResMMOActivityUpdatehFriendList)
+	if err = c.send(".lq.Lobby.mmoActivityUpdateFriendList", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2112,6 +4440,36 @@ func (c *WebSocketClient) ModifySignature(req *lq.ReqModifySignature) (resp *lq.
 	return
 }
 
+func (c *WebSocketClient) MoveCombiningCraft(req *lq.ReqMoveCombiningCraft) (resp *lq.ResMoveCombiningCraft, err error) {
+	respChan := make(chan *lq.ResMoveCombiningCraft)
+	if err = c.send(".lq.Lobby.moveCombiningCraft", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) NextRoundVillage(req *lq.ReqNextRoundVillage) (resp *lq.ResNextRoundVillage, err error) {
+	respChan := make(chan *lq.ResNextRoundVillage)
+	if err = c.send(".lq.Lobby.nextRoundVillage", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) Oauth2Auth(req *lq.ReqOauth2Auth) (resp *lq.ResOauth2Auth, err error) {
 	respChan := make(chan *lq.ResOauth2Auth)
 	if err = c.send(".lq.Lobby.oauth2Auth", req, respChan); err != nil {
@@ -2172,9 +4530,39 @@ func (c *WebSocketClient) Oauth2Signup(req *lq.ReqOauth2Signup) (resp *lq.ResOau
 	return
 }
 
+func (c *WebSocketClient) OpenAllRewardItem(req *lq.ReqOpenAllRewardItem) (resp *lq.ResOpenAllRewardItem, err error) {
+	respChan := make(chan *lq.ResOpenAllRewardItem)
+	if err = c.send(".lq.Lobby.openAllRewardItem", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) OpenChest(req *lq.ReqOpenChest) (resp *lq.ResOpenChest, err error) {
 	respChan := make(chan *lq.ResOpenChest)
 	if err = c.send(".lq.Lobby.openChest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) OpenGacha(req *lq.ReqOpenGacha) (resp *lq.ResOpenGacha, err error) {
+	respChan := make(chan *lq.ResOpenGacha)
+	if err = c.send(".lq.Lobby.openGacha", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2202,6 +4590,21 @@ func (c *WebSocketClient) OpenManualItem(req *lq.ReqOpenManualItem) (resp *lq.Re
 	return
 }
 
+func (c *WebSocketClient) OpenPreChestItem(req *lq.ReqOpenPreChestItem) (resp *lq.ResOpenPreChestItem, err error) {
+	respChan := make(chan *lq.ResOpenPreChestItem)
+	if err = c.send(".lq.Lobby.openPreChestItem", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) OpenRandomRewardItem(req *lq.ReqOpenRandomRewardItem) (resp *lq.ResOpenRandomRewardItem, err error) {
 	respChan := make(chan *lq.ResOpenRandomRewardItem)
 	if err = c.send(".lq.Lobby.openRandomRewardItem", req, respChan); err != nil {
@@ -2217,9 +4620,129 @@ func (c *WebSocketClient) OpenRandomRewardItem(req *lq.ReqOpenRandomRewardItem) 
 	return
 }
 
-func (c *WebSocketClient) PayMonthTicket(req *lq.ReqPayMonthTicket) (resp *lq.ResPayMonthTicket, err error) {
+func (c *WebSocketClient) OpenidCheck(req *lq.ReqOpenidCheck) (resp *lq.ResOauth2Check, err error) {
+	respChan := make(chan *lq.ResOauth2Check)
+	if err = c.send(".lq.Lobby.openidCheck", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) PayMonthTicket(req *lq.ReqCommon) (resp *lq.ResPayMonthTicket, err error) {
 	respChan := make(chan *lq.ResPayMonthTicket)
 	if err = c.send(".lq.Lobby.payMonthTicket", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) PrepareLogin(req *lq.ReqPrepareLogin) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.prepareLogin", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ProgressRewardActivityReceive(req *lq.ReqProgressRewardActivityReceive) (resp *lq.ResProgressRewardActivityReceive, err error) {
+	respChan := make(chan *lq.ResProgressRewardActivityReceive)
+	if err = c.send(".lq.Lobby.progressRewardActivityReceive", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) QuestCrewActivityFeed(req *lq.ReqQuestCrewActivityFeed) (resp *lq.ResQuestCrewActivityFeed, err error) {
+	respChan := make(chan *lq.ResQuestCrewActivityFeed)
+	if err = c.send(".lq.Lobby.questCrewActivityFeed", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) QuestCrewActivityHire(req *lq.ReqQuestCrewActivityHire) (resp *lq.ResQuestCrewActivityHire, err error) {
+	respChan := make(chan *lq.ResQuestCrewActivityHire)
+	if err = c.send(".lq.Lobby.questCrewActivityHire", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) QuestCrewActivityRefreshMarket(req *lq.ReqQuestCrewActivityRefreshMarket) (resp *lq.ResQuestCrewActivityRefreshMarket, err error) {
+	respChan := make(chan *lq.ResQuestCrewActivityRefreshMarket)
+	if err = c.send(".lq.Lobby.questCrewActivityRefreshMarket", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) QuestCrewActivityStartQuest(req *lq.ReqQuestCrewActivityStartQuest) (resp *lq.ResQuestCrewActivityStartQuest, err error) {
+	respChan := make(chan *lq.ResQuestCrewActivityStartQuest)
+	if err = c.send(".lq.Lobby.questCrewActivityStartQuest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) QuitABMatch(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.quitABMatch", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2247,9 +4770,39 @@ func (c *WebSocketClient) ReadAnnouncement(req *lq.ReqReadAnnouncement) (resp *l
 	return
 }
 
+func (c *WebSocketClient) ReadGameRecord(req *lq.ReqGameRecord) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.readGameRecord", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) ReadMail(req *lq.ReqReadMail) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.readMail", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReadSNS(req *lq.ReqReadSNS) (resp *lq.ResReadSNS, err error) {
+	respChan := make(chan *lq.ResReadSNS)
+	if err = c.send(".lq.Lobby.readSNS", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2277,14 +4830,302 @@ func (c *WebSocketClient) ReadyPlay(req *lq.ReqRoomReady) (resp *lq.ResCommon, e
 	return
 }
 
-func (c *WebSocketClient) RecieveActivityFlipTask(req *lq.ReqRecieveActivityFlipTask) (resp *lq.ResRecieveActivityFlipTask, err error) {
-	respChan := make(chan *lq.ResRecieveActivityFlipTask)
-	if err = c.send(".lq.Lobby.recieveActivityFlipTask", req, respChan); err != nil {
+func (c *WebSocketClient) ReceiveABMatchReward(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.receiveABMatchReward", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
 	if resp == nil {
 		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveAchievementGroupReward(req *lq.ReqReceiveAchievementGroupReward) (resp *lq.ResReceiveAchievementGroupReward, err error) {
+	respChan := make(chan *lq.ResReceiveAchievementGroupReward)
+	if err = c.send(".lq.Lobby.receiveAchievementGroupReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveAchievementReward(req *lq.ReqReceiveAchievementReward) (resp *lq.ResReceiveAchievementReward, err error) {
+	respChan := make(chan *lq.ResReceiveAchievementReward)
+	if err = c.send(".lq.Lobby.receiveAchievementReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveActivityFlipTask(req *lq.ReqReceiveActivityFlipTask) (resp *lq.ResReceiveActivityFlipTask, err error) {
+	respChan := make(chan *lq.ResReceiveActivityFlipTask)
+	if err = c.send(".lq.Lobby.receiveActivityFlipTask", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveActivityFlipTaskBatch(req *lq.ReqReceiveActivityFlipTaskBatch) (resp *lq.ResReceiveActivityFlipTaskBatch, err error) {
+	respChan := make(chan *lq.ResReceiveActivityFlipTaskBatch)
+	if err = c.send(".lq.Lobby.receiveActivityFlipTaskBatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveActivityGift(req *lq.ReqReceiveActivityGift) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.receiveActivityGift", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveActivitySpotReward(req *lq.ReqReceiveActivitySpotReward) (resp *lq.ResReceiveActivitySpotReward, err error) {
+	respChan := make(chan *lq.ResReceiveActivitySpotReward)
+	if err = c.send(".lq.Lobby.receiveActivitySpotReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveAllActivityGift(req *lq.ReqReceiveAllActivityGift) (resp *lq.ResReceiveAllActivityGift, err error) {
+	respChan := make(chan *lq.ResReceiveAllActivityGift)
+	if err = c.send(".lq.Lobby.receiveAllActivityGift", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveArenaReward(req *lq.ReqArenaReward) (resp *lq.ResArenaReward, err error) {
+	respChan := make(chan *lq.ResArenaReward)
+	if err = c.send(".lq.Lobby.receiveArenaReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveChallengeRankReward(req *lq.ReqReceiveChallengeRankReward) (resp *lq.ResReceiveChallengeRankReward, err error) {
+	respChan := make(chan *lq.ResReceiveChallengeRankReward)
+	if err = c.send(".lq.Lobby.receiveChallengeRankReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveCharacterRewards(req *lq.ReqReceiveCharacterRewards) (resp *lq.ResReceiveCharacterRewards, err error) {
+	respChan := make(chan *lq.ResReceiveCharacterRewards)
+	if err = c.send(".lq.Lobby.receiveCharacterRewards", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveEndingReward(req *lq.ReqFinishedEnding) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.receiveEndingReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveRPGReward(req *lq.ReqReceiveRPGReward) (resp *lq.ResReceiveRPGRewards, err error) {
+	respChan := make(chan *lq.ResReceiveRPGRewards)
+	if err = c.send(".lq.Lobby.receiveRPGReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveRPGRewards(req *lq.ReqReceiveRPGRewards) (resp *lq.ResReceiveRPGRewards, err error) {
+	respChan := make(chan *lq.ResReceiveRPGRewards)
+	if err = c.send(".lq.Lobby.receiveRPGRewards", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveUpgradeActivityReward(req *lq.ReqReceiveUpgradeActivityReward) (resp *lq.ResReceiveUpgradeActivityReward, err error) {
+	respChan := make(chan *lq.ResReceiveUpgradeActivityReward)
+	if err = c.send(".lq.Lobby.receiveUpgradeActivityReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveVersionReward(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.receiveVersionReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveVillageBuildingReward(req *lq.ReqReceiveVillageBuildingReward) (resp *lq.ResReceiveVillageBuildingReward, err error) {
+	respChan := make(chan *lq.ResReceiveVillageBuildingReward)
+	if err = c.send(".lq.Lobby.receiveVillageBuildingReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ReceiveVillageTripReward(req *lq.ReqReceiveVillageTripReward) (resp *lq.ResReceiveVillageTripReward, err error) {
+	respChan := make(chan *lq.ResReceiveVillageTripReward)
+	if err = c.send(".lq.Lobby.receiveVillageTripReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RecoverCombiningRecycle(req *lq.ReqRecoverCombiningRecycle) (resp *lq.ResRecoverCombiningRecycle, err error) {
+	respChan := make(chan *lq.ResRecoverCombiningRecycle)
+	if err = c.send(".lq.Lobby.recoverCombiningRecycle", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RefreshChallenge(req *lq.ReqCommon) (resp *lq.ResRefreshChallenge, err error) {
+	respChan := make(chan *lq.ResRefreshChallenge)
+	if err = c.send(".lq.Lobby.refreshChallenge", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
 	}
 	return
 }
@@ -2304,9 +5145,39 @@ func (c *WebSocketClient) RefreshDailyTask(req *lq.ReqRefreshDailyTask) (resp *l
 	return
 }
 
-func (c *WebSocketClient) RefreshZHPShop(req *lq.ReqCommon) (resp *lq.ResRefreshZHPShop, err error) {
+func (c *WebSocketClient) RefreshGameObserveAuth(req *lq.ReqRefreshGameObserveAuth) (resp *lq.ResRefreshGameObserveAuth, err error) {
+	respChan := make(chan *lq.ResRefreshGameObserveAuth)
+	if err = c.send(".lq.Lobby.refreshGameObserveAuth", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RefreshZHPShop(req *lq.ReqReshZHPShop) (resp *lq.ResRefreshZHPShop, err error) {
 	respChan := make(chan *lq.ResRefreshZHPShop)
 	if err = c.send(".lq.Lobby.refreshZHPShop", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RemarkFriend(req *lq.ReqRemarkFriend) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.remarkFriend", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2349,9 +5220,144 @@ func (c *WebSocketClient) RemoveFriend(req *lq.ReqRemoveFriend) (resp *lq.ResCom
 	return
 }
 
+func (c *WebSocketClient) ReplySNS(req *lq.ReqReplySNS) (resp *lq.ResReplySNS, err error) {
+	respChan := make(chan *lq.ResReplySNS)
+	if err = c.send(".lq.Lobby.replySNS", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ResolveFestivalActivityEvent(req *lq.ReqResolveFestivalActivityEvent) (resp *lq.ResResolveFestivalActivityEvent, err error) {
+	respChan := make(chan *lq.ResResolveFestivalActivityEvent)
+	if err = c.send(".lq.Lobby.resolveFestivalActivityEvent", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ResolveFestivalActivityProposal(req *lq.ReqResolveFestivalActivityProposal) (resp *lq.ResResolveFestivalActivityProposal, err error) {
+	respChan := make(chan *lq.ResResolveFestivalActivityProposal)
+	if err = c.send(".lq.Lobby.resolveFestivalActivityProposal", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RichmanAcitivitySpecialMove(req *lq.ReqRichmanSpecialMove) (resp *lq.ResRichmanNextMove, err error) {
+	respChan := make(chan *lq.ResRichmanNextMove)
+	if err = c.send(".lq.Lobby.richmanAcitivitySpecialMove", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RichmanActivityChestInfo(req *lq.ReqRichmanChestInfo) (resp *lq.ResRichmanChestInfo, err error) {
+	respChan := make(chan *lq.ResRichmanChestInfo)
+	if err = c.send(".lq.Lobby.richmanActivityChestInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RichmanActivityNextMove(req *lq.ReqRichmanNextMove) (resp *lq.ResRichmanNextMove, err error) {
+	respChan := make(chan *lq.ResRichmanNextMove)
+	if err = c.send(".lq.Lobby.richmanActivityNextMove", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RoomKickPlayer(req *lq.ReqRoomKickPlayer) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.roomKickPlayer", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SaveCommonViews(req *lq.ReqSaveCommonViews) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.saveCommonViews", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) SayChatMessage(req *lq.ReqSayChatMessage) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.sayChatMessage", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SearchAccountByEid(req *lq.ReqSearchAccountByEidLobby) (resp *lq.ResSearchAccountbyEidLobby, err error) {
+	respChan := make(chan *lq.ResSearchAccountbyEidLobby)
+	if err = c.send(".lq.Lobby.searchAccountByEid", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2394,9 +5400,54 @@ func (c *WebSocketClient) SearchAccountByPattern(req *lq.ReqSearchAccountByPatte
 	return
 }
 
+func (c *WebSocketClient) SelectChestChooseGroupActivity(req *lq.ReqSelectChestChooseGroupActivity) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.selectChestChooseGroupActivity", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SelectChestChooseUpActivity(req *lq.ReqSelectChestChooseUp) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.selectChestChooseUpActivity", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) SellItem(req *lq.ReqSellItem) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.sellItem", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SendActivityGiftToFriend(req *lq.ReqSendActivityGiftToFriend) (resp *lq.ResSendActivityGiftToFriend, err error) {
+	respChan := make(chan *lq.ResSendActivityGiftToFriend)
+	if err = c.send(".lq.Lobby.sendActivityGiftToFriend", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2439,6 +5490,141 @@ func (c *WebSocketClient) SendGiftToCharacter(req *lq.ReqSendGiftToCharacter) (r
 	return
 }
 
+func (c *WebSocketClient) SetAccountFavoriteHu(req *lq.ReqSetAccountFavoriteHu) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.setAccountFavoriteHu", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetActivityBuff(req *lq.ReqSetActivityBuff) (resp *lq.ResActivityBuff, err error) {
+	respChan := make(chan *lq.ResActivityBuff)
+	if err = c.send(".lq.Lobby.setActivityBuff", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetFriendRoomRandomBotChar(req *lq.ReqSetFriendRoomRandomBotChar) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.setFriendRoomRandomBotChar", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetHiddenCharacter(req *lq.ReqSetHiddenCharacter) (resp *lq.ResSetHiddenCharacter, err error) {
+	respChan := make(chan *lq.ResSetHiddenCharacter)
+	if err = c.send(".lq.Lobby.setHiddenCharacter", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetLoadingImage(req *lq.ReqSetLoadingImage) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.setLoadingImage", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetRandomCharacter(req *lq.ReqRandomCharacter) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.setRandomCharacter", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetVerifiedHidden(req *lq.ReqSetVerifiedHidden) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.setVerifiedHidden", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SetVillageWorker(req *lq.ReqSetVillageWorker) (resp *lq.ResSetVillageWorker, err error) {
+	respChan := make(chan *lq.ResSetVillageWorker)
+	if err = c.send(".lq.Lobby.setVillageWorker", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) ShootActivityAttackEnemies(req *lq.ReqShootActivityAttackEnemies) (resp *lq.ResShootActivityAttackEnemies, err error) {
+	respChan := make(chan *lq.ResShootActivityAttackEnemies)
+	if err = c.send(".lq.Lobby.shootActivityAttackEnemies", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) ShopPurchase(req *lq.ReqShopPurchase) (resp *lq.ResShopPurchase, err error) {
 	respChan := make(chan *lq.ResShopPurchase)
 	if err = c.send(".lq.Lobby.shopPurchase", req, respChan); err != nil {
@@ -2457,6 +5643,231 @@ func (c *WebSocketClient) ShopPurchase(req *lq.ReqShopPurchase) (resp *lq.ResSho
 func (c *WebSocketClient) Signup(req *lq.ReqSignupAccount) (resp *lq.ResSignupAccount, err error) {
 	respChan := make(chan *lq.ResSignupAccount)
 	if err = c.send(".lq.Lobby.signup", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SignupCustomizedContest(req *lq.ReqSignupCustomizedContest) (resp *lq.ResSignupCustomizedContest, err error) {
+	respChan := make(chan *lq.ResSignupCustomizedContest)
+	if err = c.send(".lq.Lobby.signupCustomizedContest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityEndMatch(req *lq.ReqSimV2ActivityEndMatch) (resp *lq.ResSimV2ActivityEndMatch, err error) {
+	respChan := make(chan *lq.ResSimV2ActivityEndMatch)
+	if err = c.send(".lq.Lobby.simV2ActivityEndMatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityFetchInfo(req *lq.ReqSimV2ActivityFetchInfo) (resp *lq.ResSimV2ActivityFetchInfo, err error) {
+	respChan := make(chan *lq.ResSimV2ActivityFetchInfo)
+	if err = c.send(".lq.Lobby.simV2ActivityFetchInfo", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityGiveUp(req *lq.ReqSimV2ActivityGiveUp) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.simV2ActivityGiveUp", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivitySelectEvent(req *lq.ReqSimV2ActivitySelectEvent) (resp *lq.ResSimV2ActivitySelectEvent, err error) {
+	respChan := make(chan *lq.ResSimV2ActivitySelectEvent)
+	if err = c.send(".lq.Lobby.simV2ActivitySelectEvent", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivitySetUpgrade(req *lq.ReqSimV2ActivitySetUpgrade) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.simV2ActivitySetUpgrade", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityStartMatch(req *lq.ReqSimV2ActivityStartMatch) (resp *lq.ResSimV2ActivityStartMatch, err error) {
+	respChan := make(chan *lq.ResSimV2ActivityStartMatch)
+	if err = c.send(".lq.Lobby.simV2ActivityStartMatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityStartSeason(req *lq.ReqSimV2ActivityStartSeason) (resp *lq.ResSimV2ActivityStartSeason, err error) {
+	respChan := make(chan *lq.ResSimV2ActivityStartSeason)
+	if err = c.send(".lq.Lobby.simV2ActivityStartSeason", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimV2ActivityTrain(req *lq.ReqSimV2ActivityTrain) (resp *lq.ResSimV2ActivityTrain, err error) {
+	respChan := make(chan *lq.ResSimV2ActivityTrain)
+	if err = c.send(".lq.Lobby.simV2ActivityTrain", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SimulationActivityTrain(req *lq.ReqSimulationActivityTrain) (resp *lq.ResSimulationActivityTrain, err error) {
+	respChan := make(chan *lq.ResSimulationActivityTrain)
+	if err = c.send(".lq.Lobby.simulationActivityTrain", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SnowballActivityFinishBattle(req *lq.ReqSnowballActivityFinishBattle) (resp *lq.ResSnowballActivityFinishBattle, err error) {
+	respChan := make(chan *lq.ResSnowballActivityFinishBattle)
+	if err = c.send(".lq.Lobby.snowballActivityFinishBattle", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SnowballActivityReceiveReward(req *lq.ReqSnowballActivityReceiveReward) (resp *lq.ResSnowballActivityReceiveReward, err error) {
+	respChan := make(chan *lq.ResSnowballActivityReceiveReward)
+	if err = c.send(".lq.Lobby.snowballActivityReceiveReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SnowballActivityStartBattle(req *lq.ReqSnowballActivityStartBattle) (resp *lq.ResSnowballActivityStartBattle, err error) {
+	respChan := make(chan *lq.ResSnowballActivityStartBattle)
+	if err = c.send(".lq.Lobby.snowballActivityStartBattle", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SnowballActivityUpgrade(req *lq.ReqSnowballActivityUpgrade) (resp *lq.ResSnowballActivityUpgrade, err error) {
+	respChan := make(chan *lq.ResSnowballActivityUpgrade)
+	if err = c.send(".lq.Lobby.snowballActivityUpgrade", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SolveGooglePayOrderV3(req *lq.ReqSolveGooglePlayOrderV3) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.solveGooglePayOrderV3", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2514,9 +5925,159 @@ func (c *WebSocketClient) StartRoom(req *lq.ReqRoomStart) (resp *lq.ResCommon, e
 	return
 }
 
-func (c *WebSocketClient) StopCustomizedContest(req *lq.ReqCommon) (resp *lq.ResCommon, err error) {
+func (c *WebSocketClient) StartSimulationActivityGame(req *lq.ReqStartSimulationActivityGame) (resp *lq.ResStartSimulationActivityGame, err error) {
+	respChan := make(chan *lq.ResStartSimulationActivityGame)
+	if err = c.send(".lq.Lobby.startSimulationActivityGame", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StartUnifiedMatch(req *lq.ReqStartUnifiedMatch) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.startUnifiedMatch", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StartVillageTrip(req *lq.ReqStartVillageTrip) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.startVillageTrip", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StopCustomizedContest(req *lq.ReqStopCustomizedContest) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.stopCustomizedContest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityReceiveAllFinishReward(req *lq.ReqStoryActivityReceiveAllFinishReward) (resp *lq.ResStoryReward, err error) {
+	respChan := make(chan *lq.ResStoryReward)
+	if err = c.send(".lq.Lobby.storyActivityReceiveAllFinishReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityReceiveEndingReward(req *lq.ReqStoryActivityReceiveEndingReward) (resp *lq.ResStoryReward, err error) {
+	respChan := make(chan *lq.ResStoryReward)
+	if err = c.send(".lq.Lobby.storyActivityReceiveEndingReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityReceiveFinishReward(req *lq.ReqStoryActivityReceiveFinishReward) (resp *lq.ResStoryReward, err error) {
+	respChan := make(chan *lq.ResStoryReward)
+	if err = c.send(".lq.Lobby.storyActivityReceiveFinishReward", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityUnlock(req *lq.ReqStoryActivityUnlock) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.storyActivityUnlock", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityUnlockEnding(req *lq.ReqStoryActivityUnlockEnding) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.storyActivityUnlockEnding", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) StoryActivityUnlockEndingAndReceive(req *lq.ReqStoryActivityUnlockEndingAndReceive) (resp *lq.ResStoryActivityUnlockEndingAndReceive, err error) {
+	respChan := make(chan *lq.ResStoryActivityUnlockEndingAndReceive)
+	if err = c.send(".lq.Lobby.storyActivityUnlockEndingAndReceive", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) SubmitQuestionnaire(req *lq.ReqSubmitQuestionnaire) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.submitQuestionnaire", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2544,6 +6105,36 @@ func (c *WebSocketClient) TakeAttachmentFromMail(req *lq.ReqTakeAttachment) (res
 	return
 }
 
+func (c *WebSocketClient) TaskRequest(req *lq.ReqTaskRequest) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.taskRequest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UnbindPhoneNumber(req *lq.ReqUnbindPhoneNumber) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.unbindPhoneNumber", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) UnfollowCustomizedContest(req *lq.ReqTargetCustomizedContest) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.unfollowCustomizedContest", req, respChan); err != nil {
@@ -2559,9 +6150,54 @@ func (c *WebSocketClient) UnfollowCustomizedContest(req *lq.ReqTargetCustomizedC
 	return
 }
 
+func (c *WebSocketClient) UnlockActivitySpot(req *lq.ReqUnlockActivitySpot) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.unlockActivitySpot", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UnlockActivitySpotEnding(req *lq.ReqUnlockActivitySpotEnding) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.unlockActivitySpotEnding", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) UpdateAccountSettings(req *lq.ReqUpdateAccountSettings) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.updateAccountSettings", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UpdateCharacterSort(req *lq.ReqUpdateCharacterSort) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.updateCharacterSort", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2619,9 +6255,69 @@ func (c *WebSocketClient) UpdateIDCardInfo(req *lq.ReqUpdateIDCardInfo) (resp *l
 	return
 }
 
+func (c *WebSocketClient) UpdateManagerCustomizedContest(req *lq.ReqUpdateManagerCustomizedContest) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.updateManagerCustomizedContest", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) UpdateReadComment(req *lq.ReqUpdateReadComment) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.updateReadComment", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UpgradeActivityBuff(req *lq.ReqUpgradeActivityBuff) (resp *lq.ResActivityBuff, err error) {
+	respChan := make(chan *lq.ResActivityBuff)
+	if err = c.send(".lq.Lobby.upgradeActivityBuff", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UpgradeActivityLevel(req *lq.ReqUpgradeActivityLevel) (resp *lq.ResUpgradeActivityLevel, err error) {
+	respChan := make(chan *lq.ResUpgradeActivityLevel)
+	if err = c.send(".lq.Lobby.upgradeActivityLevel", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UpgradeChallenge(req *lq.ReqCommon) (resp *lq.ResUpgradeChallenge, err error) {
+	respChan := make(chan *lq.ResUpgradeChallenge)
+	if err = c.send(".lq.Lobby.upgradeChallenge", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2649,9 +6345,39 @@ func (c *WebSocketClient) UpgradeCharacter(req *lq.ReqUpgradeCharacter) (resp *l
 	return
 }
 
+func (c *WebSocketClient) UpgradeVillageBuilding(req *lq.ReqUpgradeVillageBuilding) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.upgradeVillageBuilding", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) UseBagItem(req *lq.ReqUseBagItem) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.useBagItem", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) UseCommonView(req *lq.ReqUseCommonView) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.useCommonView", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
@@ -2679,6 +6405,21 @@ func (c *WebSocketClient) UseGiftCode(req *lq.ReqUseGiftCode) (resp *lq.ResUseGi
 	return
 }
 
+func (c *WebSocketClient) UseSpecialGiftCode(req *lq.ReqUseGiftCode) (resp *lq.ResUseSpecialGiftCode, err error) {
+	respChan := make(chan *lq.ResUseSpecialGiftCode)
+	if err = c.send(".lq.Lobby.useSpecialGiftCode", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) UseTitle(req *lq.ReqUseTitle) (resp *lq.ResCommon, err error) {
 	respChan := make(chan *lq.ResCommon)
 	if err = c.send(".lq.Lobby.useTitle", req, respChan); err != nil {
@@ -2694,9 +6435,144 @@ func (c *WebSocketClient) UseTitle(req *lq.ReqUseTitle) (resp *lq.ResCommon, err
 	return
 }
 
+func (c *WebSocketClient) UserComplain(req *lq.ReqUserComplain) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.userComplain", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
 func (c *WebSocketClient) VerfifyCodeForSecure(req *lq.ReqVerifyCodeForSecure) (resp *lq.ResVerfiyCodeForSecure, err error) {
 	respChan := make(chan *lq.ResVerfiyCodeForSecure)
 	if err = c.send(".lq.Lobby.verfifyCodeForSecure", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) VerificationIAPOrder(req *lq.ReqVerificationIAPOrder) (resp *lq.ResVerificationIAPOrder, err error) {
+	respChan := make(chan *lq.ResVerificationIAPOrder)
+	if err = c.send(".lq.Lobby.verificationIAPOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) VerifyMyCardOrder(req *lq.ReqVerifyMyCardOrder) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.verifyMyCardOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) VerifySteamOrder(req *lq.ReqVerifySteamOrder) (resp *lq.ResCommon, err error) {
+	respChan := make(chan *lq.ResCommon)
+	if err = c.send(".lq.Lobby.verifySteamOrder", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) VoteActivity(req *lq.ReqVoteActivity) (resp *lq.ResVoteActivity, err error) {
+	respChan := make(chan *lq.ResVoteActivity)
+	if err = c.send(".lq.Lobby.voteActivity", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) YostarDeleteAccount(req *lq.ReqYostarDeleteAccount) (resp *lq.ResYostarDeleteAccount, err error) {
+	respChan := make(chan *lq.ResYostarDeleteAccount)
+	if err = c.send(".lq.Lobby.yostarDeleteAccount", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) Heartbeat(req *lq.ReqHeartbeat) (resp *lq.ResHeartbeat, err error) {
+	respChan := make(chan *lq.ResHeartbeat)
+	if err = c.send(".lq.Route.heartbeat", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RequestConnection(req *lq.ReqRequestConnection) (resp *lq.ResRequestConnection, err error) {
+	respChan := make(chan *lq.ResRequestConnection)
+	if err = c.send(".lq.Route.requestConnection", req, respChan); err != nil {
+		return
+	}
+	resp = <-respChan
+	if resp == nil {
+		return nil, fmt.Errorf("empty response")
+	}
+	if resp.Error != nil {
+		err = fmt.Errorf("majsoul error: %s", resp.Error.String())
+	}
+	return
+}
+
+func (c *WebSocketClient) RequestRouteChange(req *lq.ReqRequestRouteChange) (resp *lq.ResRequestRouteChange, err error) {
+	respChan := make(chan *lq.ResRequestRouteChange)
+	if err = c.send(".lq.Route.requestRouteChange", req, respChan); err != nil {
 		return
 	}
 	resp = <-respChan
